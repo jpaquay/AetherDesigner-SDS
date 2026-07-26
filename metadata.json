@@ -1,0 +1,5 @@
+{
+  "name": "Aether: Agentic Engineering Platform",
+  "description": "A multicloud engineering platform inspired by SCION, Backstage, and Crossplane, powered by agentic workflows.",
+  "requestFramePermissions": []
+}

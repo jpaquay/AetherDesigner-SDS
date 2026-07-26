@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "netdev-blog"
+  },
+  "targets": {
+    "netdev-blog": {
+      "hosting": {
+        "fb-netdev": [
+          "netdev-blog"
+        ]
+      }
+    }
+  }
+}
