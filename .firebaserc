@@ -1,12 +1,12 @@
 {
   "projects": {
-    "default": "netdev-blog"
+    "default": "netdev-firebase"
   },
   "targets": {
-    "netdev-blog": {
+    "netdev-firebase": {
       "hosting": {
         "fb-netdev": [
-          "netdev-blog"
+          "netdev-firebase"
         ]
       }
     }
