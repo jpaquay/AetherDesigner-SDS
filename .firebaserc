@@ -5,8 +5,8 @@
   "targets": {
     "netdev-firebase": {
       "hosting": {
-        "fb-netdev": [
-          "netdev-firebase"
+        "netdev-blog": [
+          "netdev-blog"
         ]
       }
     }

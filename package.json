@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "firebase:deploy": "npm run build && firebase deploy --only hosting --project netdev-firebase",
+    "firebase:deploy": "npm run build && firebase deploy --only hosting:netdev-blog --project netdev-firebase",
     "firebase:emulate": "npm run build && firebase emulators:start --only hosting"
   },
   "dependencies": {

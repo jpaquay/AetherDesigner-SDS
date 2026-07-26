@@ -3,8 +3,8 @@ set -euo pipefail
 
 echo "=========================================================="
 echo "🚀 Deploying Aether SRE Portal (fb.netdev.be)"
-echo "Target Project ID: netdev-firebase"
-echo "Default Hosting Site: netdev-firebase.firebaseapp.com"
+echo "GCP/Firebase Project ID: netdev-firebase"
+echo "Target Firebase Site: netdev-blog (netdev-blog.firebaseapp.com)"
 echo "Custom Domain: fb.netdev.be"
 echo "=========================================================="
 
@@ -17,15 +17,16 @@ if [ ! -d "dist" ]; then
   exit 1
 fi
 
-echo "🔥 3. Deploying to Firebase Hosting (netdev-firebase)..."
+echo "🔥 3. Deploying to Firebase Hosting site 'netdev-blog'..."
 if command -v firebase &> /dev/null; then
-  firebase deploy --only hosting --project netdev-firebase
+  firebase deploy --only hosting:netdev-blog --project netdev-firebase
 else
-  npx firebase-tools deploy --only hosting --project netdev-firebase
+  npx firebase-tools deploy --only hosting:netdev-blog --project netdev-firebase
 fi
 
 echo "=========================================================="
-echo "✅ Deployment trigger complete!"
-echo "Site URL: https://netdev-firebase.firebaseapp.com"
+echo "✅ Deployment complete!"
+echo "Site URL: https://netdev-blog.firebaseapp.com"
+echo "Web.app URL: https://netdev-blog.web.app"
 echo "Custom Domain: https://fb.netdev.be"
 echo "=========================================================="
