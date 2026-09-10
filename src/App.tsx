@@ -1,53 +1,113 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { Sidebar } from './components/Sidebar';
-import { SettingsModal } from './components/SettingsModal';
-import { Catalog } from './views/Catalog';
-import { Agents } from './views/Agents';
-import { Deployments } from './views/Deployments';
-import { Infrastructure } from './views/Infrastructure';
-import { Substrate } from './views/Substrate';
-import { SubstrateMonitoring } from './views/SubstrateMonitoring';
-import { Platform } from './views/Platform';
-import { A2UICanvas } from './views/A2UICanvas';
-import { SREAgentLogs } from './views/SREAgentLogs';
-import { VoiceSRETerminal } from './components/VoiceSRETerminal';
+import { FilterType, NodeData } from './types';
+import { initialNodes, initialEdges, filters } from './data';
+import { TopBar } from './components/TopBar';
+import { NodeCard } from './components/NodeCard';
+import { EdgeRenderer } from './components/EdgeRenderer';
+import { Inspector } from './components/Inspector';
+import { TransformWrapper, TransformComponent, useControls } from 'react-zoom-pan-pinch';
+import { ZoomIn, ZoomOut } from 'lucide-react';
+
+const Controls = ({ scale }: { scale: number }) => {
+  const { zoomIn, zoomOut } = useControls();
+  return (
+    <div className="absolute bottom-6 left-6 flex items-center gap-3 z-30">
+       <div className="bg-white rounded-lg shadow-lg border border-[#DADCE0] p-1 flex">
+          <button onClick={() => zoomOut()} className="p-1.5 hover:bg-gray-100 rounded text-gray-500 transition-colors">
+            <ZoomOut size={16} />
+          </button>
+          <div className="w-px bg-[#DADCE0] my-1 mx-1"></div>
+          <button onClick={() => zoomIn()} className="p-1.5 hover:bg-gray-100 rounded text-gray-500 transition-colors">
+            <ZoomIn size={16} />
+          </button>
+       </div>
+       <div className="bg-white px-3 py-1.5 rounded-full shadow-lg border border-[#DADCE0] text-[10px] font-medium text-[#5F6368]">
+         Canvas Scale: {Math.round(scale * 100)}%
+       </div>
+    </div>
+  );
+};
 
 export default function App() {
-  const [theme, setTheme] = useState<string>(() => {
-    return localStorage.getItem('platform-theme') || 'classic';
-  });
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<FilterType>('All Views');
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [scale, setScale] = useState(1);
 
-  useEffect(() => {
-    localStorage.setItem('platform-theme', theme);
-    // Apply theme class directly to document element for global transitions
-    const html = document.documentElement;
-    html.className = `theme-${theme}`;
-  }, [theme]);
+  const selectedNode = selectedNodeId ? initialNodes.find(n => n.id === selectedNodeId) || null : null;
+
+  const isFaded = (nodeId: string) => {
+    if (activeFilter === 'All Views') return false;
+    const node = initialNodes.find(n => n.id === nodeId);
+    if (!node) return false;
+    return !node.categories.includes(activeFilter);
+  };
 
   return (
-    <Router>
-      <div className={`flex h-screen bg-bg-primary text-text-primary font-sans antialiased overflow-hidden theme-${theme} ${theme === 'cyber' ? 'cyber-grid-bg' : ''} ${theme === 'tactical' ? 'tactical-scanlines' : ''}`}>
-        <Sidebar currentTheme={theme} onChangeTheme={setTheme} onOpenSettings={() => setIsSettingsOpen(true)} />
-        <div className="flex-1 flex flex-col overflow-hidden relative">
-          <VoiceSRETerminal />
-          <main className="flex-1 overflow-y-auto">
-          <Routes>
-            <Route path="/platform" element={<Platform />} />
-            <Route path="/" element={<Catalog />} />
-            <Route path="/agents" element={<Agents />} />
-            <Route path="/deployments" element={<Deployments />} />
-            <Route path="/infrastructure" element={<Infrastructure />} />
-            <Route path="/substrate" element={<Substrate />} />
-            <Route path="/substrate-monitoring" element={<SubstrateMonitoring />} />
-            <Route path="/a2ui" element={<A2UICanvas />} />
-            <Route path="/sre-outputs" element={<SREAgentLogs />} />
-          </Routes>
-        </main>
+    <div className="flex flex-col h-screen w-full bg-[#F8F9FA] text-[#202124] overflow-hidden font-sans">
+      <TopBar activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+
+      <main className="flex-1 flex overflow-hidden relative">
+        {/* Interactive Background Grid via inline style */}
+        <div 
+          className="absolute inset-0 z-0 opacity-50 pointer-events-none" 
+          style={{ backgroundImage: 'radial-gradient(#DADCE0 1px, transparent 0)', backgroundSize: '16px 16px' }} 
+        />
+
+        <div className="flex-1 relative z-10 overflow-hidden cursor-grab active:cursor-grabbing">
+          <TransformWrapper
+            initialScale={1}
+            minScale={0.4}
+            maxScale={2.5}
+            centerOnInit={true}
+            doubleClick={{ disabled: false, mode: 'reset' }}
+            onTransform={(ref) => setScale(ref.state.scale)}
+          >
+            {({ zoomIn, zoomOut }) => (
+              <>
+                <TransformComponent wrapperStyle={{ width: '100%', height: '100%' }}>
+                  <div className="w-[1600px] h-[1600px] relative">
+                    <EdgeRenderer edges={initialEdges} nodes={initialNodes} isFaded={isFaded} />
+                    {initialNodes.map(node => (
+                      <NodeCard
+                        key={node.id}
+                        node={node}
+                        isActive={selectedNodeId === node.id}
+                        isFaded={isFaded(node.id)}
+                        onClick={(n) => setSelectedNodeId(prev => prev === n.id ? null : n.id)}
+                      />
+                    ))}
+                  </div>
+                </TransformComponent>
+                <Controls scale={scale} />
+              </>
+            )}
+          </TransformWrapper>
         </div>
-        <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
-      </div>
-    </Router>
+
+        {/* Mini Map Approximation */}
+        <div className="absolute bottom-6 right-6 lg:right-80 w-32 h-24 bg-white border border-[#DADCE0] rounded-lg shadow-2xl z-30 p-2 overflow-hidden opacity-90 hidden md:block">
+          <div className="w-full h-full bg-[#F8F9FA] relative rounded border border-[#E8EAED]">
+            <div className="absolute top-2 left-2 w-4 h-4 bg-[#4285F4] rounded-sm opacity-50"></div>
+            <div className="absolute top-4 left-8 w-4 h-2 bg-[#202124] rounded-sm opacity-50"></div>
+            <div className="absolute top-10 left-14 w-4 h-4 bg-[#FBBC04] rounded-sm opacity-50"></div>
+            <div className="absolute top-6 left-20 w-4 h-3 bg-[#34A853] rounded-sm opacity-50"></div>
+            {/* Viewport Indicator mock */}
+            <div className="absolute inset-0 border border-[#4285F4] rounded shadow-[0_0_0_100px_rgba(255,255,255,0.4)] transition-transform duration-300" style={{ transform: `scale(${1/scale})` }}></div>
+          </div>
+        </div>
+
+        <Inspector node={selectedNode} onClose={() => setSelectedNodeId(null)} />
+      </main>
+
+      {/* Footer Status Bar */}
+      <footer className="h-8 bg-[#202124] text-white flex items-center justify-between px-6 shrink-0 text-[10px] font-mono tracking-wider z-20">
+        <div className="flex gap-4 md:gap-6 overflow-x-auto whitespace-nowrap">
+          <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#34A853] rounded-full animate-pulse"></span> CLOUD_CODE: RUNNING</span>
+          <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#34A853] rounded-full"></span> BINARY_AUTH: ENFORCED</span>
+          <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#FBBC04] rounded-full"></span> SLSA_LEVEL: 3</span>
+        </div>
+        <div className="opacity-60 hidden md:block">GCP_SDS_ARCH_V2.0 // GEMINI_ENGINE_ACTIVE</div>
+      </footer>
+    </div>
   );
 }
