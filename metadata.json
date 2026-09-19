@@ -1,6 +1,9 @@
 {
-  "name": "",
-  "description": "",
+  "name": "AetherDesigner-SDS",
+  "description": "Interactive Google Cloud Software Delivery Shield (SDS) & SLSA Level 3 Supply-Chain Architecture Graph Designer + Aether Genkit/ADK SRE Control Plane (https://beyond.netdev.be).",
+  "license": "CC-BY-SA-4.0",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

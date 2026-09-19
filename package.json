@@ -1,14 +1,23 @@
 {
-  "name": "react-example",
+  "name": "aetherdesigner-sds",
+  "description": "AetherDesigner-SDS (beyond.netdev.be) — Interactive Google Cloud Software Delivery Shield (SDS) & SLSA Level 3 Supply-Chain Architecture Graph Designer + Aether Genkit/ADK SRE Control Plane.",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
+  "license": "CC-BY-SA-4.0",
+  "homepage": "https://beyond.netdev.be",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jpaquay/AetherDesigner-SDS.git"
+  },
+  "author": "Jerome CG Paquay (@jpaquay)",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "firebase:deploy": "./deploy-firebase.sh"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
