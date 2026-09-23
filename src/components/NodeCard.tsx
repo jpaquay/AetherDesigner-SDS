@@ -1,7 +1,35 @@
 import React from 'react';
 import { NodeData } from '../types';
-import * as Icons from 'lucide-react';
+import {
+  Box,
+  CheckSquare,
+  FileText,
+  GitPullRequest,
+  Laptop,
+  LayoutDashboard,
+  PackageCheck,
+  Search,
+  Server,
+  ShieldCheck,
+  User,
+  Wrench,
+} from 'lucide-react';
 import { twMerge } from 'tailwind-merge';
+
+const NODE_ICON_MAP: Record<string, React.ComponentType<{ size?: number }>> = {
+  Box,
+  CheckSquare,
+  FileText,
+  GitPullRequest,
+  Laptop,
+  LayoutDashboard,
+  PackageCheck,
+  Search,
+  Server,
+  ShieldCheck,
+  User,
+  Wrench,
+};
 
 interface NodeCardProps {
   node: NodeData;
@@ -11,7 +39,9 @@ interface NodeCardProps {
 }
 
 export function NodeCard({ node, isActive, isFaded, onClick }: NodeCardProps) {
-  const Icon = (Icons as any)[node.icon] || Icons.Box;
+  const Icon = Object.prototype.hasOwnProperty.call(NODE_ICON_MAP, node.icon)
+    ? NODE_ICON_MAP[node.icon]
+    : Box;
 
   let bgClass = "bg-white";
   let borderClass = "border-[#DADCE0]";
