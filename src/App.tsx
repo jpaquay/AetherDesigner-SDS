@@ -44,7 +44,12 @@ export default function App() {
 
   return (
     <div className="flex flex-col h-screen w-full bg-[#F8F9FA] text-[#202124] overflow-hidden font-sans">
-      <TopBar activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+      <TopBar activeFilter={activeFilter} onFilterChange={(f) => {
+        setActiveFilter(f);
+        if (typeof (window as any).ndTrack === 'function') {
+          (window as any).ndTrack('filter_change', { filter_name: f });
+        }
+      }} />
 
       <main className="flex-1 flex overflow-hidden relative">
         {/* Interactive Background Grid via inline style */}
@@ -60,7 +65,10 @@ export default function App() {
             maxScale={2.5}
             centerOnInit={true}
             doubleClick={{ disabled: false, mode: 'reset' }}
-            onTransform={(ref) => setScale(ref.state.scale)}
+            onTransformed={(ref) => {
+              const nextScale = Math.round(ref.state.scale * 100) / 100;
+              setScale((prev) => (Math.abs(prev - nextScale) >= 0.01 ? nextScale : prev));
+            }}
           >
             {({ zoomIn, zoomOut }) => (
               <>
@@ -73,7 +81,15 @@ export default function App() {
                         node={node}
                         isActive={selectedNodeId === node.id}
                         isFaded={isFaded(node.id)}
-                        onClick={(n) => setSelectedNodeId(prev => prev === n.id ? null : n.id)}
+                        onClick={(n) => {
+                          setSelectedNodeId(prev => {
+                            const next = prev === n.id ? null : n.id;
+                            if (next && typeof (window as any).ndTrack === 'function') {
+                              (window as any).ndTrack('node_inspect', { node_id: n.id });
+                            }
+                            return next;
+                          });
+                        }}
                       />
                     ))}
                   </div>
@@ -106,7 +122,10 @@ export default function App() {
           <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#34A853] rounded-full"></span> BINARY_AUTH: ENFORCED</span>
           <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#FBBC04] rounded-full"></span> SLSA_LEVEL: 3</span>
         </div>
-        <div className="opacity-60 hidden md:block">GCP_SDS_ARCH_V2.0 // GEMINI_ENGINE_ACTIVE</div>
+        <div className="flex items-center gap-4">
+          <a href="#" data-nd-consent className="opacity-70 hover:opacity-100 underline">COOKIES</a>
+          <span className="opacity-60 hidden md:block">GCP_SDS_ARCH_V2.0 // GEMINI_ENGINE_ACTIVE</span>
+        </div>
       </footer>
     </div>
   );
