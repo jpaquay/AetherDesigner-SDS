@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+.npm
+.yarn
+*.log
+.DS_Store
+.env
+.env.*
