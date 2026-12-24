@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { FilterType, NodeData } from './types';
-import { initialNodes, initialEdges, filters } from './data';
+import React, { useState, useRef } from 'react';
+import { FilterType } from './types';
+import { initialNodes, initialEdges } from './data';
 import { TopBar } from './components/TopBar';
 import { NodeCard } from './components/NodeCard';
 import { EdgeRenderer } from './components/EdgeRenderer';
@@ -8,8 +8,38 @@ import { Inspector } from './components/Inspector';
 import { TransformWrapper, TransformComponent, useControls } from 'react-zoom-pan-pinch';
 import { RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 
-const Controls = ({ scale }: { scale: number }) => {
-  const { zoomIn, zoomOut, resetTransform } = useControls();
+const NODE_BOUNDS = { minX: 260, maxX: 1340, minY: 40, maxY: 1420 };
+
+function computeCanvasFit(viewportW: number, viewportH: number) {
+  const pad = 48;
+  const boundsW = NODE_BOUNDS.maxX - NODE_BOUNDS.minX;
+  const boundsH = NODE_BOUNDS.maxY - NODE_BOUNDS.minY;
+  const fitScale = Math.min(
+    1,
+    Math.max(0.45, Math.min((viewportW - pad) / boundsW, (viewportH - pad) / boundsH))
+  );
+  const scale = Number(fitScale.toFixed(3));
+  const x = (viewportW - boundsW * scale) / 2 - NODE_BOUNDS.minX * scale;
+  const y = Math.max(24, (viewportH - boundsH * scale) / 2) - NODE_BOUNDS.minY * scale;
+  return { x, y, scale };
+}
+
+const Controls = ({
+  scale,
+  containerRef,
+}: {
+  scale: number;
+  containerRef: React.RefObject<HTMLDivElement | null>;
+}) => {
+  const { zoomIn, zoomOut, setTransform } = useControls();
+  const handleReset = () => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    const { x, y, scale: fitScale } = computeCanvasFit(
+      rect?.width || 1280,
+      rect?.height || 720
+    );
+    setTransform(x, y, fitScale, 200);
+  };
   return (
     <div className="absolute bottom-6 left-6 flex items-center gap-3 z-30">
        <div className="bg-white rounded-lg shadow-lg border border-[#DADCE0] p-1 flex" role="group" aria-label="Canvas zoom controls">
@@ -35,9 +65,9 @@ const Controls = ({ scale }: { scale: number }) => {
           <div className="w-px bg-[#DADCE0] my-1 mx-1"></div>
           <button
             type="button"
-            onClick={() => resetTransform()}
+            onClick={handleReset}
             aria-label="Reset canvas view"
-            title="Reset zoom and pan"
+            title="Fit architecture to viewport"
             className="p-1.5 hover:bg-gray-100 rounded text-gray-600 transition-colors"
           >
             <RotateCcw size={15} aria-hidden="true" />
@@ -54,6 +84,7 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState<FilterType>('All Views');
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
+  const canvasContainerRef = useRef<HTMLDivElement | null>(null);
 
   const selectedNode = selectedNodeId ? initialNodes.find(n => n.id === selectedNodeId) || null : null;
 
@@ -96,19 +127,28 @@ export default function App() {
           style={{ backgroundImage: 'radial-gradient(#DADCE0 1px, transparent 0)', backgroundSize: '16px 16px' }} 
         />
 
-        <div className="flex-1 relative z-10 overflow-hidden cursor-grab active:cursor-grabbing">
+        <div ref={canvasContainerRef} className="flex-1 relative z-10 overflow-hidden cursor-grab active:cursor-grabbing">
           <TransformWrapper
             initialScale={1}
-            minScale={0.4}
+            minScale={0.35}
             maxScale={2.5}
-            centerOnInit={true}
+            centerOnInit={false}
             doubleClick={{ disabled: false, mode: 'reset' }}
+            onInit={(ref) => {
+              const rect = canvasContainerRef.current?.getBoundingClientRect();
+              const { x, y, scale: fitScale } = computeCanvasFit(
+                rect?.width || 1280,
+                rect?.height || 720
+              );
+              ref.setTransform(x, y, fitScale, 0);
+              setScale(fitScale);
+            }}
             onTransform={(_ref, state) => {
               const nextScale = Math.round(state.scale * 100) / 100;
               setScale((prev) => (Math.abs(prev - nextScale) >= 0.01 ? nextScale : prev));
             }}
           >
-            {({ zoomIn, zoomOut }) => (
+            {() => (
               <>
                 <TransformComponent wrapperStyle={{ width: '100%', height: '100%' }}>
                   <div className="w-[1600px] h-[1600px] relative">
@@ -132,7 +172,7 @@ export default function App() {
                     ))}
                   </div>
                 </TransformComponent>
-                <Controls scale={scale} />
+                <Controls scale={scale} containerRef={canvasContainerRef} />
               </>
             )}
           </TransformWrapper>
