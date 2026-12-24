@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NodeData } from '../types';
-import { X, ShieldCheck, Box, Code } from 'lucide-react';
+import { Check, Copy, ExternalLink, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface InspectorProps {
@@ -19,6 +19,19 @@ function isSafeHttpsUrl(raw?: string): boolean {
 }
 
 export function Inspector({ node, onClose }: InspectorProps) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyPayload = async () => {
+    if (!node?.payload) return;
+    try {
+      await navigator.clipboard.writeText(node.payload);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
     <AnimatePresence>
       {node && (
@@ -37,8 +50,14 @@ export function Inspector({ node, onClose }: InspectorProps) {
               </div>
               <h2 className="text-md font-bold text-[#202124]">{node.title}</h2>
             </div>
-            <button onClick={onClose} className="text-[#5F6368] hover:bg-[#DADCE0]/50 p-1 rounded transition-colors">
-              <X size={16} />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close node inspector"
+              title="Close inspector"
+              className="text-[#5F6368] hover:bg-[#DADCE0]/50 p-1 rounded transition-colors"
+            >
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
           <div className="flex-1 p-4 overflow-y-auto">
@@ -80,10 +99,26 @@ export function Inspector({ node, onClose }: InspectorProps) {
               </div>
             </div>
           </div>
-          <div className="p-4 border-t border-[#DADCE0] bg-[#F8F9FA]">
-            <button className="w-full bg-[#4285F4] text-white py-2 rounded-lg text-xs font-bold shadow-md hover:bg-[#1967D2] transition-colors">
-              Deploy To Cluster
+          <div className="p-4 border-t border-[#DADCE0] bg-[#F8F9FA] flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={handleCopyPayload}
+              className="w-full bg-[#4285F4] text-white py-2 px-3 rounded-lg text-xs font-bold shadow-sm hover:bg-[#1967D2] transition-colors inline-flex items-center justify-center gap-1.5"
+            >
+              {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+              <span>{copied ? 'Copied ✓' : 'Copy Signed Payload JSON'}</span>
             </button>
+            {isSafeHttpsUrl(node.docsUrl) && (
+              <a
+                href={node.docsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-white text-[#1967D2] border border-[#DADCE0] py-1.5 px-3 rounded-lg text-xs font-semibold hover:bg-[#F1F3F4] transition-colors inline-flex items-center justify-center gap-1.5"
+              >
+                <span>Read Official GCP Docs</span>
+                <ExternalLink size={12} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </motion.aside>
       )}

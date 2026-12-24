@@ -6,19 +6,41 @@ import { NodeCard } from './components/NodeCard';
 import { EdgeRenderer } from './components/EdgeRenderer';
 import { Inspector } from './components/Inspector';
 import { TransformWrapper, TransformComponent, useControls } from 'react-zoom-pan-pinch';
-import { ZoomIn, ZoomOut } from 'lucide-react';
+import { RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 
 const Controls = ({ scale }: { scale: number }) => {
-  const { zoomIn, zoomOut } = useControls();
+  const { zoomIn, zoomOut, resetTransform } = useControls();
   return (
     <div className="absolute bottom-6 left-6 flex items-center gap-3 z-30">
-       <div className="bg-white rounded-lg shadow-lg border border-[#DADCE0] p-1 flex">
-          <button onClick={() => zoomOut()} className="p-1.5 hover:bg-gray-100 rounded text-gray-500 transition-colors">
-            <ZoomOut size={16} />
+       <div className="bg-white rounded-lg shadow-lg border border-[#DADCE0] p-1 flex" role="group" aria-label="Canvas zoom controls">
+          <button
+            type="button"
+            onClick={() => zoomOut()}
+            aria-label="Zoom out canvas"
+            title="Zoom out"
+            className="p-1.5 hover:bg-gray-100 rounded text-gray-600 transition-colors"
+          >
+            <ZoomOut size={16} aria-hidden="true" />
           </button>
           <div className="w-px bg-[#DADCE0] my-1 mx-1"></div>
-          <button onClick={() => zoomIn()} className="p-1.5 hover:bg-gray-100 rounded text-gray-500 transition-colors">
-            <ZoomIn size={16} />
+          <button
+            type="button"
+            onClick={() => zoomIn()}
+            aria-label="Zoom in canvas"
+            title="Zoom in"
+            className="p-1.5 hover:bg-gray-100 rounded text-gray-600 transition-colors"
+          >
+            <ZoomIn size={16} aria-hidden="true" />
+          </button>
+          <div className="w-px bg-[#DADCE0] my-1 mx-1"></div>
+          <button
+            type="button"
+            onClick={() => resetTransform()}
+            aria-label="Reset canvas view"
+            title="Reset zoom and pan"
+            className="p-1.5 hover:bg-gray-100 rounded text-gray-600 transition-colors"
+          >
+            <RotateCcw size={15} aria-hidden="true" />
           </button>
        </div>
        <div className="bg-white px-3 py-1.5 rounded-full shadow-lg border border-[#DADCE0] text-[10px] font-medium text-[#5F6368]">
@@ -50,6 +72,22 @@ export default function App() {
           (window as any).ndTrack('filter_change', { filter_name: f });
         }
       }} />
+
+      <div
+        role="region"
+        aria-label="Topology introduction"
+        className="px-6 py-2 bg-[#F8F9FA] border-b border-[#DADCE0] text-xs text-[#3C4043] flex flex-wrap items-center justify-between gap-2 shrink-0 z-10"
+      >
+        <span>
+          Interactive 4-tier Google Cloud Software Delivery Shield topology (<strong>SLSA Build Level 3</strong> hermetic provenance &amp; Binary Authorization). Click any node to inspect its attestation payload.
+        </span>
+        <a
+          href="https://web3.netdev.be/garage/#simulators"
+          className="text-[#1967D2] font-medium hover:underline whitespace-nowrap"
+        >
+          Conceptual SLSA L4 simulator in Garage →
+        </a>
+      </div>
 
       <main className="flex-1 flex overflow-hidden relative">
         {/* Interactive Background Grid via inline style */}

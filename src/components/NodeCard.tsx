@@ -75,15 +75,26 @@ export function NodeCard({ node, isActive, isFaded, onClick }: NodeCardProps) {
 
   return (
     <div
+      role="button"
+      tabIndex={isFaded ? -1 : 0}
+      aria-pressed={isActive}
+      aria-label={`${node.title} (${node.gcpProduct})`}
       onClick={(e) => {
         e.stopPropagation();
         onClick(node);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          onClick(node);
+        }
       }}
       className={twMerge(
         "absolute w-[280px] rounded-xl border p-4 cursor-pointer transition-all duration-300 shadow-sm",
         bgClass,
         borderClass,
-        "hover:shadow-md",
+        "hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]",
         isActive ? "ring-2 ring-[#4285F4]/50 scale-[1.02]" : "",
         isFaded ? "opacity-20 pointer-events-none" : "opacity-100"
       )}

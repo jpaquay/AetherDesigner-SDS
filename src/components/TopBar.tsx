@@ -1,7 +1,7 @@
 import React from 'react';
 import { FilterType } from '../types';
 import { filters } from '../data';
-import { Shield } from 'lucide-react';
+import { ArrowLeft, Shield } from 'lucide-react';
 import { twMerge } from 'tailwind-merge';
 
 interface TopBarProps {
@@ -11,18 +11,31 @@ interface TopBarProps {
 
 export function TopBar({ activeFilter, onFilterChange }: TopBarProps) {
   return (
-    <header className="h-16 flex items-center justify-between px-6 bg-white border-b border-[#DADCE0] shrink-0 z-20">
+    <header className="min-h-16 flex flex-wrap items-center justify-between gap-3 px-6 py-2 bg-white border-b border-[#DADCE0] shrink-0 z-20">
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 bg-[#4285F4] rounded flex items-center justify-center">
-          <Shield className="w-5 h-5 text-white fill-current" />
+        <div className="w-8 h-8 bg-[#4285F4] rounded flex items-center justify-center shrink-0">
+          <Shield className="w-5 h-5 text-white fill-current" aria-hidden="true" />
         </div>
-        <h1 className="text-lg font-medium tracking-tight text-[#202124]">Secure Software Delivery Shield</h1>
+        <div>
+          <h1 className="text-lg font-medium tracking-tight text-[#202124] leading-tight">
+            Secure Software Delivery Shield
+          </h1>
+          <a
+            href="https://web3.netdev.be/garage/"
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1967D2] hover:underline"
+          >
+            <ArrowLeft size={12} aria-hidden="true" />
+            /net/dev Garage
+          </a>
+        </div>
       </div>
-      
-      <div className="flex gap-2">
+
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Architecture view filters">
         {filters.map((filter) => (
           <button
             key={filter}
+            type="button"
+            aria-pressed={activeFilter === filter}
             onClick={() => onFilterChange(filter)}
             className={twMerge(
               "px-4 py-1.5 rounded-full border text-sm font-medium transition-colors",
@@ -35,10 +48,11 @@ export function TopBar({ activeFilter, onFilterChange }: TopBarProps) {
           </button>
         ))}
       </div>
-      
-      <div className="flex items-center gap-4">
-        <div className="text-xs bg-[#E8F0FE] text-[#1967D2] px-2 py-1 rounded font-bold">PROD-ENV-01</div>
-        <div className="w-8 h-8 rounded-full bg-[#EA4335] text-white flex items-center justify-center font-bold text-xs shadow-sm">SA</div>
+
+      <div className="flex items-center gap-3">
+        <span className="text-[11px] bg-[#E8F0FE] text-[#1967D2] px-2.5 py-1 rounded font-semibold tracking-wide">
+          REFERENCE TOPOLOGY · SLSA L3
+        </span>
       </div>
     </header>
   );

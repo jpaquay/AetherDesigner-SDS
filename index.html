@@ -3,13 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Secure Software Delivery Shield</title>
+    <title>Secure Software Delivery Shield — SLSA Level 3 Reference Topology</title>
+    <meta
+      name="description"
+      content="Interactive 4-tier Google Cloud Software Delivery Shield topology showing SLSA Build Level 3 hermetic provenance and Binary Authorization."
+    />
     <!-- NetDev Unified Analytics & Consent Mode v2 (G-4XW5WFHVZT / G-VMWPB248HQ) -->
     <script src="/nd-analytics.js" defer></script>
+    <style>
+      @keyframes sdsPulse {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 0.9; }
+      }
+      .sds-boot-shell {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        background: #f8f9fa;
+        color: #202124;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .sds-boot-bar {
+        height: 64px;
+        background: #fff;
+        border-bottom: 1px solid #dadce0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+      }
+      .sds-boot-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background-image: radial-gradient(#dadce0 1px, transparent 0);
+        background-size: 16px 16px;
+      }
+      .sds-boot-pill {
+        width: 240px;
+        height: 14px;
+        border-radius: 999px;
+        background: #dadce0;
+        animation: sdsPulse 1.4s ease-in-out infinite;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="sds-boot-shell" role="status" aria-live="polite">
+        <div class="sds-boot-bar">
+          <strong>Secure Software Delivery Shield</strong>
+          <span style="font-size:12px;color:#5f6368;">SLSA Build Level 3</span>
+        </div>
+        <div class="sds-boot-main">
+          <div class="sds-boot-pill"></div>
+          <span style="font-size:13px;color:#5f6368;">Loading Software Delivery Shield topology…</span>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
