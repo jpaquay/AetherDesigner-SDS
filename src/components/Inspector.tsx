@@ -46,7 +46,7 @@ export function Inspector({ node, onClose }: InspectorProps) {
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <div className="w-2 h-2 rounded-full bg-[#34A853]"></div>
-                <span className="text-[11px] font-bold uppercase text-[#5F6368]">{node.gcpProduct}</span>
+                <span className="text-xs font-bold uppercase text-[#5F6368]">{node.gcpProduct}</span>
               </div>
               <h2 className="text-md font-bold text-[#202124]">{node.title}</h2>
             </div>
@@ -62,29 +62,29 @@ export function Inspector({ node, onClose }: InspectorProps) {
           </div>
           <div className="flex-1 p-4 overflow-y-auto">
              <div className="mb-6">
-                <div className="text-[10px] font-bold text-[#5F6368] uppercase mb-2">Description & Role</div>
+                <div className="text-xs font-bold text-[#5F6368] uppercase mb-2">Description & Role</div>
                 <p className="text-sm text-[#202124] leading-relaxed mb-3">
                   {node.description}
                 </p>
-                <div className="text-[10px] font-bold text-[#5F6368] uppercase mb-1">OSS Alternatives</div>
-                <p className="text-[11px] text-[#202124]/70 mb-3">
+                <div className="text-xs font-bold text-[#5F6368] uppercase mb-1">OSS Alternatives</div>
+                <p className="text-[13px] text-[#202124]/80 mb-3">
                   {node.ossAlternatives}
                 </p>
                 {isSafeHttpsUrl(node.docsUrl) && (
-                  <a href={node.docsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1967D2] hover:underline bg-[#E8F0FE] px-2 py-1 rounded">
+                  <a href={node.docsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-[#1967D2] hover:underline bg-[#E8F0FE] px-2.5 py-1 rounded">
                     View GCP Documentation
-                    <svg viewBox="0 0 24 24" className="w-3 h-3 fill-current"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
                   </a>
                 )}
              </div>
              
              {node.statusBadges.length > 0 && (
                <div className="mb-6">
-                 <div className="text-[10px] font-bold text-[#5F6368] uppercase mb-2">Security Attestations</div>
+                 <div className="text-xs font-bold text-[#5F6368] uppercase mb-2">Security Attestations</div>
                  <div className="flex flex-col gap-2">
                    {node.statusBadges.map(badge => (
                      <div key={badge} className="flex justify-between items-center bg-[#E6F4EA] px-3 py-2 rounded-lg border border-[#34A853]/30">
-                        <span className="text-[11px] font-medium">{badge}</span>
+                        <span className="text-[13px] font-medium">{badge}</span>
                         <span className="text-[#137333] font-bold">✓</span>
                      </div>
                    ))}
@@ -93,8 +93,8 @@ export function Inspector({ node, onClose }: InspectorProps) {
              )}
 
             <div className="mb-6">
-              <div className="text-[10px] font-bold text-[#5F6368] uppercase mb-2">Signed Identity / Payload</div>
-              <div className="bg-[#F8F9FA] p-3 rounded border border-[#DADCE0] font-mono text-[10px] text-[#202124] break-all whitespace-pre-wrap">
+              <div className="text-xs font-bold text-[#5F6368] uppercase mb-2">Signed Identity / Payload</div>
+              <div className="bg-[#F8F9FA] p-3 rounded border border-[#DADCE0] font-mono text-xs text-[#202124] break-all whitespace-pre-wrap">
                 {node.payload}
               </div>
             </div>

@@ -49,6 +49,12 @@
         background: #dadce0;
         animation: sdsPulse 1.4s ease-in-out infinite;
       }
+      @media (prefers-reduced-motion: reduce) {
+        .sds-boot-pill {
+          animation: none;
+          opacity: 0.7;
+        }
+      }
     </style>
   </head>
   <body>

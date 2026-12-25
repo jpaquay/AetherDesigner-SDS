@@ -58,14 +58,14 @@ export function NodeCard({ node, isActive, isFaded, onClick }: NodeCardProps) {
     bgClass = "bg-[#202124]";
     borderClass = "border-[#3C4043]";
     textClass = "text-white";
-    descriptionClass = "text-gray-400";
-    productTextClass = "text-[#4285F4]";
-    iconBgClass = "bg-[#3C4043] text-[#4285F4]";
+    descriptionClass = "text-gray-300";
+    productTextClass = "text-[#8AB4F8]";
+    iconBgClass = "bg-[#3C4043] text-[#8AB4F8]";
   } else if (node.layer === 3) {
     bgClass = "bg-[#FFF9E5]";
     borderClass = "border-[#FBBC04]";
-    productTextClass = "text-[#FBBC04]";
-    iconBgClass = "bg-[#FBBC04]/20 text-[#FBBC04]";
+    productTextClass = "text-[#92400E]";
+    iconBgClass = "bg-[#FBBC04]/25 text-[#92400E]";
   } else if (node.layer === 4) {
     bgClass = "bg-[#E6F4EA]";
     borderClass = "border-2 border-[#34A853]";
@@ -112,11 +112,11 @@ export function NodeCard({ node, isActive, isFaded, onClick }: NodeCardProps) {
         </div>
         <div className="flex-1 min-w-0">
           <h3 className={twMerge("font-medium text-sm leading-tight mb-1", textClass)}>{node.title}</h3>
-          <p className={twMerge("text-[10px] font-bold tracking-wide uppercase mb-2", productTextClass)}>{node.gcpProduct}</p>
+          <p className={twMerge("text-xs font-bold tracking-wide uppercase mb-2", productTextClass)}>{node.gcpProduct}</p>
         </div>
       </div>
       
-      <p className={twMerge("text-xs mt-2 line-clamp-2 leading-relaxed", descriptionClass)}>
+      <p className={twMerge("text-[13px] mt-2 line-clamp-2 leading-relaxed", descriptionClass)}>
         {node.description}
       </p>
 
@@ -124,7 +124,7 @@ export function NodeCard({ node, isActive, isFaded, onClick }: NodeCardProps) {
         {node.statusBadges.map(badge => (
           <span 
             key={badge} 
-            className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#34A853]/10 text-[#34A853] border border-[#34A853]/30 uppercase"
+            className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#34A853]/15 text-[#137333] border border-[#34A853]/35"
           >
             {badge}
           </span>

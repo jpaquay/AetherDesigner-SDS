@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { FilterType } from './types';
 import { initialNodes, initialEdges } from './data';
@@ -28,9 +28,11 @@ function computeCanvasFit(viewportW: number, viewportH: number) {
 const Controls = ({
   scale,
   containerRef,
+  reduceMotion,
 }: {
   scale: number;
   containerRef: React.RefObject<HTMLDivElement | null>;
+  reduceMotion: boolean;
 }) => {
   const { zoomIn, zoomOut, setTransform } = useControls();
   const handleReset = () => {
@@ -39,8 +41,7 @@ const Controls = ({
       rect?.width || 1280,
       rect?.height || 720
     );
-    const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
-    setTransform(x, y, fitScale, reduced ? 0 : 200);
+    setTransform(x, y, fitScale, reduceMotion ? 0 : 200);
   };
   return (
     <div className="absolute bottom-6 left-6 flex items-center gap-3 z-30">
@@ -75,7 +76,7 @@ const Controls = ({
             <RotateCcw size={15} aria-hidden="true" />
           </button>
        </div>
-       <div className="bg-white px-3 py-1.5 rounded-full shadow-lg border border-[#DADCE0] text-[10px] font-medium text-[#5F6368]">
+       <div className="bg-white px-3 py-1.5 rounded-full shadow-lg border border-[#DADCE0] text-xs font-medium text-[#3C4043]">
          Canvas Scale: {Math.round(scale * 100)}%
        </div>
     </div>
@@ -86,7 +87,42 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState<FilterType>('All Views');
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
+  const [reduceMotion, setReduceMotion] = useState<boolean>(() => {
+    try {
+      const stored = window.localStorage.getItem('netdev_reduce_motion');
+      if (stored === 'true') return true;
+      if (stored === 'false') return false;
+    } catch {}
+    return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  });
   const canvasContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.reduceMotion = reduceMotion ? 'true' : 'false';
+  }, [reduceMotion]);
+
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mq || typeof mq.addEventListener !== 'function') return;
+    const onChange = (e: MediaQueryListEvent) => {
+      try {
+        if (window.localStorage.getItem('netdev_reduce_motion') !== null) return;
+      } catch {}
+      setReduceMotion(e.matches);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const handleToggleReduceMotion = () => {
+    setReduceMotion((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('netdev_reduce_motion', String(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const selectedNode = selectedNodeId ? initialNodes.find(n => n.id === selectedNodeId) || null : null;
 
@@ -98,7 +134,7 @@ export default function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
     <div className="flex flex-col h-screen w-full bg-[#F8F9FA] text-[#202124] overflow-hidden font-sans">
       <a
         href="#main-content"
@@ -106,17 +142,22 @@ export default function App() {
       >
         Skip to main content
       </a>
-      <TopBar activeFilter={activeFilter} onFilterChange={(f) => {
-        setActiveFilter(f);
-        if (typeof (window as any).ndTrack === 'function') {
-          (window as any).ndTrack('filter_change', { filter_name: f });
-        }
-      }} />
+      <TopBar
+        activeFilter={activeFilter}
+        onFilterChange={(f) => {
+          setActiveFilter(f);
+          if (typeof (window as any).ndTrack === 'function') {
+            (window as any).ndTrack('filter_change', { filter_name: f });
+          }
+        }}
+        reduceMotion={reduceMotion}
+        onToggleReduceMotion={handleToggleReduceMotion}
+      />
 
       <div
         role="region"
         aria-label="Topology introduction"
-        className="px-6 py-2 bg-[#F8F9FA] border-b border-[#DADCE0] text-xs text-[#3C4043] flex flex-wrap items-center justify-between gap-2 shrink-0 z-10"
+        className="px-6 py-2 bg-[#F8F9FA] border-b border-[#DADCE0] text-[13px] text-[#3C4043] flex flex-wrap items-center justify-between gap-2 shrink-0 z-10"
       >
         <span>
           Interactive 4-tier Google Cloud Software Delivery Shield topology (<strong>SLSA Build Level 3</strong> hermetic provenance &amp; Binary Authorization). Click any node to inspect its attestation payload.
@@ -161,7 +202,7 @@ export default function App() {
               <>
                 <TransformComponent wrapperStyle={{ width: '100%', height: '100%' }}>
                   <div className="w-[1600px] h-[1600px] relative">
-                    <EdgeRenderer edges={initialEdges} nodes={initialNodes} isFaded={isFaded} />
+                    <EdgeRenderer edges={initialEdges} nodes={initialNodes} isFaded={isFaded} reduceMotion={reduceMotion} />
                     {initialNodes.map(node => (
                       <NodeCard
                         key={node.id}
@@ -181,7 +222,7 @@ export default function App() {
                     ))}
                   </div>
                 </TransformComponent>
-                <Controls scale={scale} containerRef={canvasContainerRef} />
+                <Controls scale={scale} containerRef={canvasContainerRef} reduceMotion={reduceMotion} />
               </>
             )}
           </TransformWrapper>
@@ -203,22 +244,22 @@ export default function App() {
       </main>
 
       {/* Footer Status Bar */}
-      <footer className="h-8 bg-[#202124] text-white flex items-center justify-between px-6 shrink-0 text-[10px] font-mono tracking-wider z-20">
+      <footer className="min-h-9 py-1.5 bg-[#202124] text-white flex flex-wrap items-center justify-between gap-2 px-6 shrink-0 text-xs font-mono tracking-wider z-20">
         <div className="flex gap-4 md:gap-6 overflow-x-auto whitespace-nowrap">
-          <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#34A853] rounded-full animate-pulse"></span> CLOUD_CODE: RUNNING</span>
-          <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#34A853] rounded-full"></span> BINARY_AUTH: ENFORCED</span>
-          <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#FBBC04] rounded-full"></span> SLSA_LEVEL: 3</span>
+          <span className="flex items-center gap-2"><span className={reduceMotion ? "w-2 h-2 bg-[#34A853] rounded-full" : "w-2 h-2 bg-[#34A853] rounded-full animate-pulse"}></span> CLOUD_CODE: RUNNING</span>
+          <span className="flex items-center gap-2"><span className="w-2 h-2 bg-[#34A853] rounded-full"></span> BINARY_AUTH: ENFORCED</span>
+          <span className="flex items-center gap-2"><span className="w-2 h-2 bg-[#FBBC04] rounded-full"></span> SLSA_LEVEL: 3</span>
         </div>
         <div className="flex items-center gap-4">
           <button
             type="button"
             data-nd-consent
             aria-label="Cookie settings"
-            className="opacity-85 hover:opacity-100 underline bg-transparent border-0 text-white cursor-pointer text-[10px] font-mono tracking-wider p-0"
+            className="opacity-90 hover:opacity-100 underline bg-transparent border-0 text-white cursor-pointer text-xs font-mono tracking-wider p-0"
           >
             COOKIES
           </button>
-          <span className="opacity-60 hidden md:block">GCP_SDS_ARCH_V2.0 // GEMINI_ENGINE_ACTIVE</span>
+          <span className="opacity-75 hidden md:block">GCP_SDS_ARCH_V2.0 // GEMINI_ENGINE_ACTIVE</span>
         </div>
       </footer>
     </div>

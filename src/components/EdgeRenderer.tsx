@@ -5,9 +5,10 @@ interface EdgeRendererProps {
   edges: EdgeData[];
   nodes: NodeData[];
   isFaded: (nodeId: string) => boolean;
+  reduceMotion?: boolean;
 }
 
-export function EdgeRenderer({ edges, nodes, isFaded }: EdgeRendererProps) {
+export function EdgeRenderer({ edges, nodes, isFaded, reduceMotion = false }: EdgeRendererProps) {
   const nodeMap = new Map(nodes.map(n => [n.id, n]));
 
   return (
@@ -99,7 +100,7 @@ export function EdgeRenderer({ edges, nodes, isFaded }: EdgeRendererProps) {
               markerEnd={markerId}
               className={edge.animated && !faded ? 'opacity-50' : ''}
             />
-            {edge.animated && !faded && (
+            {edge.animated && !faded && !reduceMotion && (
               <circle r="4" fill={color} filter="url(#glow)">
                 <animateMotion dur={edge.type === 'error' ? '1.5s' : '3s'} repeatCount="indefinite">
                   <mpath href={`#path-${edge.id}`} />
@@ -111,7 +112,7 @@ export function EdgeRenderer({ edges, nodes, isFaded }: EdgeRendererProps) {
                 x={sx + (tx - sx) / 2}
                 y={sy + (ty - sy) / 2 - 10}
                 fill={color}
-                fontSize="10"
+                fontSize="12"
                 fontWeight="bold"
                 textAnchor="middle"
               >
