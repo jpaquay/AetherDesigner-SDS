@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { FilterType } from './types';
 import { initialNodes, initialEdges } from './data';
 import { TopBar } from './components/TopBar';
@@ -38,7 +39,8 @@ const Controls = ({
       rect?.width || 1280,
       rect?.height || 720
     );
-    setTransform(x, y, fitScale, 200);
+    const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    setTransform(x, y, fitScale, reduced ? 0 : 200);
   };
   return (
     <div className="absolute bottom-6 left-6 flex items-center gap-3 z-30">
@@ -96,7 +98,14 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="flex flex-col h-screen w-full bg-[#F8F9FA] text-[#202124] overflow-hidden font-sans">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:bg-[#1967D2] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <TopBar activeFilter={activeFilter} onFilterChange={(f) => {
         setActiveFilter(f);
         if (typeof (window as any).ndTrack === 'function') {
@@ -120,7 +129,7 @@ export default function App() {
         </a>
       </div>
 
-      <main className="flex-1 flex overflow-hidden relative">
+      <main id="main-content" tabIndex={-1} className="flex-1 flex overflow-hidden relative">
         {/* Interactive Background Grid via inline style */}
         <div 
           className="absolute inset-0 z-0 opacity-50 pointer-events-none" 
@@ -201,10 +210,18 @@ export default function App() {
           <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#FBBC04] rounded-full"></span> SLSA_LEVEL: 3</span>
         </div>
         <div className="flex items-center gap-4">
-          <a href="#" data-nd-consent className="opacity-70 hover:opacity-100 underline">COOKIES</a>
+          <button
+            type="button"
+            data-nd-consent
+            aria-label="Cookie settings"
+            className="opacity-85 hover:opacity-100 underline bg-transparent border-0 text-white cursor-pointer text-[10px] font-mono tracking-wider p-0"
+          >
+            COOKIES
+          </button>
           <span className="opacity-60 hidden md:block">GCP_SDS_ARCH_V2.0 // GEMINI_ENGINE_ACTIVE</span>
         </div>
       </footer>
     </div>
+    </MotionConfig>
   );
 }

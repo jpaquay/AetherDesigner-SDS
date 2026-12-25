@@ -1,7 +1,7 @@
 import React from 'react';
 import { FilterType } from '../types';
 import { filters } from '../data';
-import { ArrowLeft, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { twMerge } from 'tailwind-merge';
 
 interface TopBarProps {
@@ -20,13 +20,23 @@ export function TopBar({ activeFilter, onFilterChange }: TopBarProps) {
           <h1 className="text-lg font-medium tracking-tight text-[#202124] leading-tight">
             Secure Software Delivery Shield
           </h1>
-          <a
-            href="https://web3.netdev.be/garage/"
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1967D2] hover:underline"
-          >
-            <ArrowLeft size={12} aria-hidden="true" />
-            /net/dev Garage
-          </a>
+          <nav aria-label="Core Netdev estate" className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#5F6368]">
+            <a href="https://netdev.be/" className="text-[#1967D2] hover:underline">Home</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://web3.netdev.be/blog/" className="text-[#1967D2] hover:underline">Blog</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://web3.netdev.be/garage/" className="text-[#1967D2] hover:underline">Garage</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://v3.netdev.be/" className="text-[#1967D2] hover:underline">Aether</a>
+            <span aria-hidden="true">·</span>
+            <span
+              aria-current="page"
+              className="px-1.5 py-0.5 rounded bg-[#E8F0FE] text-[#1967D2] font-semibold"
+              title="You are here"
+            >
+              beyond.netdev.be
+            </span>
+          </nav>
         </div>
       </div>
 
