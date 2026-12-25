@@ -74,7 +74,7 @@ export function MobileTopologyList({
                   {layer.title}
                 </h2>
               </div>
-              <span className="text-[11px] text-[#5F6368] shrink-0">
+              <span className="text-xs text-[#5F6368] shrink-0">
                 {layer.subtitle}
               </span>
             </div>
@@ -116,7 +116,7 @@ export function MobileTopologyList({
                         <h3 className={twMerge('font-semibold text-sm leading-tight', theme.title)}>
                           {node.title}
                         </h3>
-                        <p className={twMerge('text-[11px] font-bold uppercase tracking-wide mt-0.5', theme.product)}>
+                        <p className={twMerge('text-xs font-bold uppercase tracking-wide mt-0.5', theme.product)}>
                           {node.gcpProduct}
                         </p>
                       </div>
@@ -131,7 +131,7 @@ export function MobileTopologyList({
                         <span
                           key={badge}
                           className={twMerge(
-                            'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold border',
+                            'inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold border',
                             theme.badge
                           )}
                         >
@@ -156,7 +156,7 @@ export function MobileTopologyList({
                             <span
                               key={edge.id}
                               className={twMerge(
-                                'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium border',
+                                'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium border',
                                 node.layer === 2
                                   ? 'bg-[#3C4043]/60 text-[#E8EAED] border-[#5F6368]'
                                   : 'bg-white/90 text-[#3C4043] border-[#DADCE0]'

@@ -151,13 +151,13 @@ export function NodeCard({ node, isActive, isFaded, onClick }: NodeCardProps) {
             <h3 className={twMerge('font-semibold text-sm leading-tight mb-0.5', theme.title)}>
               {node.title}
             </h3>
-            <p className={twMerge('text-[11px] font-bold tracking-wide uppercase leading-snug', theme.product)}>
+            <p className={twMerge('text-xs font-bold tracking-wide uppercase leading-snug', theme.product)}>
               {node.gcpProduct}
             </p>
           </div>
         </div>
 
-        <p className={twMerge('text-[12.5px] mt-2 leading-snug', theme.desc)}>
+        <p className={twMerge('text-[13px] mt-2 leading-snug', theme.desc)}>
           {node.description}
         </p>
       </div>
@@ -167,7 +167,7 @@ export function NodeCard({ node, isActive, isFaded, onClick }: NodeCardProps) {
           <span
             key={badge}
             className={twMerge(
-              'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold border',
+              'inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold border',
               theme.badge
             )}
           >

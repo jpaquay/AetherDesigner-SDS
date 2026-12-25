@@ -338,7 +338,7 @@ export default function App() {
                             className="absolute flex flex-col justify-center z-10"
                             style={{ left: 8, top: 80, width: 176, height: 88 }}
                           >
-                            <span className="inline-flex w-fit items-center px-2 py-0.5 rounded bg-[#E8F0FE] text-[#1967D2] text-[11px] font-bold tracking-wider mb-1">
+                            <span className="inline-flex w-fit items-center px-2 py-0.5 rounded bg-[#E8F0FE] text-[#1967D2] text-xs font-bold tracking-wider mb-1">
                               {layer.code}
                             </span>
                             <h2 className="text-sm font-semibold text-[#202124] leading-snug">
