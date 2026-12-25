@@ -1,153 +1,152 @@
-# 🛡️ AetherDesigner-SDS (`beyond.netdev.be`)
+# Beyond the Perimeter (`beyond.netdev.be`)
 
-[![Live Portal](https://img.shields.io/badge/Live_Portal-beyond.netdev.be-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](https://beyond.netdev.be)
-[![SLSA Level 3](https://img.shields.io/badge/Supply_Chain-SLSA_Level_3-34A853?style=for-the-badge&logo=securityscorecard&logoColor=white)](https://slsa.dev/)
+[![Live Portal](https://img.shields.io/badge/Live_Portal-beyond.netdev.be-1967D2?style=for-the-badge&logo=googlecloud&logoColor=white)](https://beyond.netdev.be)
+[![Supply Chain](https://img.shields.io/badge/Supply_Chain-SLSA_Build_L3-137333?style=for-the-badge&logo=securityscorecard&logoColor=white)](https://slsa.dev/)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-ef9421?style=for-the-badge&logo=creativecommons&logoColor=white)](./LICENSE.md)
-[![Powered by Gemini](https://img.shields.io/badge/AI_Workflows-Vertex_AI_%26_Gemini-8b5cf6?style=for-the-badge&logo=google&logoColor=white)](https://cloud.google.com/vertex-ai)
+[![Region: europe-west1](https://img.shields.io/badge/Region-europe--west1-334155?style=for-the-badge&logo=googlecloud&logoColor=white)](https://cloud.google.com/about/locations)
 [![Aether SRE Branch](https://img.shields.io/badge/Branch-aether--sre--platform-0f172a?style=for-the-badge&logo=kubernetes&logoColor=white)](https://github.com/jpaquay/AetherDesigner-SDS/tree/aether-sre-platform)
 
-**AetherDesigner-SDS** (hosted live at **[https://beyond.netdev.be](https://beyond.netdev.be)**) is an interactive **Google Cloud Software Delivery Shield (SDS) & SLSA Level 3 Supply-Chain Architecture Designer** paired with the **Aether Agentic SRE Control Plane**.
+Interactive 5-layer Google Cloud reference topology connecting **Zero-Trust Access & Perimeter** (`Chrome Enterprise Premium`, `IAP`, `Cloud Armor`, `VPC-SC`, `SPIFFE`, `ML-KEM` hybrid TLS) into a **SLSA Build Level 3 Software Delivery Shield** (`Cloud Workstations`, `Secure Source Manager`, `Model Armor`, `Assured OSS`, `Cloud Build Private Pools`, `Artifact Registry`, `Artifact Analysis`, `Binary Authorization`, `Security Command Center`), anchored in `europe-west1`.
 
-Authored and maintained by **Jerome CG Paquay ([@jpaquay](https://github.com/jpaquay))**, this repository captures two complementary architectural planes:
-1. **`main` branch (Live at [https://beyond.netdev.be](https://beyond.netdev.be))**: **Secure Software Delivery Shield (SDS) Interactive Architecture Graph Designer** — a zoomable, filterable 5-layer graph canvas with animated SVG Bézier edge telemetry and a slide-over attestation/payload inspector.
-2. **[`aether-sre-platform` branch](https://github.com/jpaquay/AetherDesigner-SDS/tree/aether-sre-platform)**: **Aether Designer SRE & A2UI Control Plane** — a full-stack React 19 + Express + Kubernetes in-cluster telemetry portal featuring a 6-tool Google ADK / Genkit SRE Chatbot (`src/genkit-sre-agent.ts`), an embedded Flutter Web CanvasKit/Skwasm portal (`a2ui_flutter/`), and Backstage IDP plugins (`backstage/`).
+Authored and maintained by **Jerome CG Paquay ([@jpaquay](https://github.com/jpaquay))**. Companion essay: [Beyond the Perimeter: Why IP Firewalls Fail in 2026 and How Zero Trust and PQC Rewrite Enterprise Defense](https://web3.netdev.be/blog/2026-06-06-beyond-the-perimeter-zero-trust-pqc-horizon/).
 
----
-
-## ✨ Core Capabilities (`main` — SDS Interactive Graph Designer)
-
-- **5 Defense-in-Depth Supply Chain Layers & 12 Interactive Nodes**:
-  - **Layer 1 (Intake & Managed IDE Perimeter — Blue)**: *Smart SDLC Business Analyst* (`n_ba`) & *Cloud Workstations* (`n_ide`).
-  - **Layer 2 (AI-Augmented Development & Quality Gates — Dark Slate)**: *Software Developer Persona* (`n_dev`), *AI PR/MR Evaluator* (`n_pr`), & *Test/QA Analyst Persona* (`n_qa`).
-  - **Layer 3 (SLSA Level 3 Supply Chain & Hermetic Build — Amber)**: *Assured OSS* (`n_oss`), *Cloud Build* (`n_build`), & *Artifact Registry* (`n_registry`).
-  - **Layer 4 (Shift-Left Analysis & Cryptographic Admission Control — Green)**: *Artifact Analysis / Container Analysis* (`n_analysis`) & *Binary Authorization* (`n_binauth`).
-  - **Layer 5 (Protected Runtime & Security Command Center — White Surface)**: *Production Runtime GKE / Cloud Run* (`n_prod`) & *Software Delivery Shield Dashboard* (`n_sds`).
-- **5 Architectural Lens Filters**:
-  - Instantly isolate `All Views`, `Smart SDLC AI Workflows`, `Shift-Left Security`, `SLSA Supply Chain`, or `Binary Auth Policy` with smooth opacity transitions across nodes and edges.
-- **Animated SVG Bézier Routing & Shift-Left Feedback Loops**:
-  - Custom SVG renderer ([EdgeRenderer.tsx](./src/components/EdgeRenderer.tsx)) with Gaussian glow filters and SMIL `<animateMotion>` particles visualizing both forward promotion pipelines (`#34A853` green) and automated shift-left rejection loops (`#EA4335` red *Reject* and *Vuln Found* feedback edges).
-- **Slide-Over Cryptographic Payload Inspector**:
-  - Clicking any node opens a spring-animated drawer ([Inspector.tsx](./src/components/Inspector.tsx)) displaying the GCP product mapping, verified security attestations, open-source equivalents (`Sigstore/Cosign`, `Kyverno`, `Tekton`, `Trivy`, `Harbor`, `OpenSSF Scorecard`, `Backstage`), official GCP documentation links, and signed JSON provenance/attestation payloads.
+Two branches live in this repository (`jpaquay/AetherDesigner-SDS`):
+1. **`main` (live at [https://beyond.netdev.be](https://beyond.netdev.be))**: Static React 19 + Vite + Tailwind CSS v4 topology explorer (5 layers, 14 nodes, 18 directed edges, 6 filter lenses, responsive `<768px` mobile list, and slide-over payload inspector — zero backend, zero runtime AI API calls).
+2. **[`aether-sre-platform`](https://github.com/jpaquay/AetherDesigner-SDS/tree/aether-sre-platform)**: Archived Stage-1 Aether SRE & A2UI Control Plane (React 19 + Express + Kubernetes + Genkit/ADK agent + Flutter Web + Backstage plugins).
 
 ---
 
-## 🏗️ End-to-End SDS Supply Chain Topology
+## Core Capabilities (`main`)
+
+- **5 Defense-in-Depth Layers & 14 Interactive Nodes** (`europe-west1` grounded):
+  - **L1 — Zero-Trust Access & Dev Intake (`Protect`)**: `n_zt` (*Zero-Trust Access Gate*), `n_ide` (*Cloud Workstations*), `n_ba` (*Smart SDLC Business Analyst*).
+  - **L2 — AI Engineering & Review Gates (`Control`)**: `n_dev` (*Software Developer Persona*), `n_pr` (*AI PR/MR & Semantic Gate*), `n_qa` (*Test/QA Analyst Persona*).
+  - **L3 — SLSA L3 Hermetic Supply Chain (`Build`)**: `n_oss` (*Assured OSS*), `n_build` (*Cloud Build (SLSA L3)*), `n_registry` (*Artifact Registry*).
+  - **L4 — Verification & PQC Workload Mesh (`Verify`)**: `n_mesh` (*Workload Identity & PQC Transit*), `n_binauth` (*Binary Authorization*), `n_analysis` (*Artifact Analysis*).
+  - **L5 — Protected Runtime & Posture (`Comply/Audit`)**: `n_sds` (*Supply Chain & Zero-Trust Posture*), `n_prod` (*Protected Production Runtime*).
+- **6 Architectural Lens Filters**: `All Views`, `Zero-Trust Perimeter`, `Smart SDLC AI Workflows`, `Shift-Left Security`, `SLSA Supply Chain`, and `Binary Auth Policy`.
+- **Cubic Bézier Edge Routing & Shift-Left Feedback Loops**: [EdgeRenderer.tsx](./src/components/EdgeRenderer.tsx) routes forward flows, horizontal peer handoffs (`IAP + mTLS`, `SPIFFE mTLS`), and upward shift-left rejection/vulnerability loops (`e5` *Reject* to `n_ide`, `e12` *Vuln Found* to `n_pr` along the right gutter) with exact `B(0.5)` on-curve labels and accessible markers.
+- **Accessible Payload Inspector & Mobile Parity**: [Inspector.tsx](./src/components/Inspector.tsx) provides a keyboard-accessible dialog (`Esc` + focus return) with `Prev`/`Next` stepping, single GCP documentation link, and copyable JSON payloads (`in-toto v1 / SLSA v1.0`, `PlatformPolicy`, `Container Analysis VULNERABILITY`, `SCC Finding`). Below `768px`, [MobileTopologyList.tsx](./src/components/MobileTopologyList.tsx) renders a clean vertical 5-layer list without canvas pan/zoom clipping.
+
+---
+
+## End-to-End Topology
 
 ```mermaid
 flowchart TD
-    subgraph L1["Layer 1: Intake & Managed IDE Perimeter"]
-        BA["n_ba: Smart SDLC Business Analyst (Vertex AI)"]
-        IDE["n_ide: Cloud Workstations (Cloud Code Source Protect + VPC-SC)"]
+    subgraph L1["L1: Zero-Trust Access & Dev Intake"]
+        ZT["n_zt: Zero-Trust Access Gate (Chrome Enterprise + IAP + Cloud Armor)"]
+        IDE["n_ide: Cloud Workstations (VPC-SC + PSC)"]
+        BA["n_ba: Smart SDLC Business Analyst (Gemini platform)"]
     end
 
-    subgraph L2["Layer 2: AI-Augmented Development & Review Gates"]
-        DEV["n_dev: Software Developer Persona (Gemini Code Assist)"]
-        PR["n_pr: AI PR/MR Evaluator (Vertex AI + CSR)"]
-        QA["n_qa: Test/QA Analyst Persona (Vertex AI)"]
+    subgraph L2["L2: AI Engineering & Review Gates"]
+        DEV["n_dev: Software Developer Persona (Gemini Enterprise / Antigravity)"]
+        PR["n_pr: AI PR/MR & Semantic Gate (Secure Source Manager + Model Armor)"]
+        QA["n_qa: Test/QA Analyst Persona (Gemini platform)"]
     end
 
-    subgraph L3["Layer 3: SLSA Level 3 Hermetic Supply Chain"]
+    subgraph L3["L3: SLSA L3 Hermetic Supply Chain"]
         OSS["n_oss: Assured OSS (SPDX SBOM + CycloneDX VEX)"]
-        BUILD["n_build: Cloud Build (SLSA Level 3 Provenance)"]
-        REG["n_registry: Artifact Registry (Signed Container Repo)"]
+        BUILD["n_build: Cloud Build Private Pools (in-toto v1 / SLSA v1.0)"]
+        REG["n_registry: Artifact Registry (europe-west1)"]
     end
 
-    subgraph L4["Layer 4: Vulnerability Scanning & Admission Policy"]
-        SCAN["n_analysis: Artifact Analysis (On-Demand CVE & License Scan)"]
-        BINAUTH["n_binauth: Binary Authorization (Require Attestations)"]
+    subgraph L4["L4: Verification & PQC Workload Mesh"]
+        MESH["n_mesh: Workload Identity & PQC Transit (SPIFFE + ML-KEM)"]
+        BINAUTH["n_binauth: Binary Authorization (PlatformPolicy + CV)"]
+        SCAN["n_analysis: Artifact Analysis (CVE + License Scan)"]
     end
 
-    subgraph L5["Layer 5: Protected Runtime & Posture Telemetry"]
-        PROD["n_prod: Production Runtime (GKE / Cloud Run)"]
-        SDS["n_sds: Software Delivery Shield (Security Command Center)"]
+    subgraph L5["L5: Protected Runtime & Posture"]
+        SDS["n_sds: Supply Chain & Zero-Trust Posture (SCC)"]
+        PROD["n_prod: Protected Production Runtime (GKE / Cloud Run)"]
     end
 
+    ZT -->|"IAP + mTLS"| IDE
     BA --> DEV
     DEV --> IDE
     IDE --> PR
-    PR -->|"Reject (Shift-Left)"| IDE
+    PR -->|"Reject"| IDE
+    QA -->|"Test PR"| PR
     PR --> BUILD
-    QA --> BUILD
     OSS --> BUILD
+    OSS --> REG
     BUILD --> REG
     REG --> SCAN
-    SCAN -->|"Vuln Found (Shift-Left)"| IDE
+    SCAN -->|"Vuln Found"| PR
     SCAN --> BINAUTH
     REG --> BINAUTH
+    MESH -->|"SPIFFE mTLS"| PROD
     BINAUTH --> PROD
     PROD --> SDS
-    SCAN --> SDS
+    BINAUTH -->|"CV Posture"| SDS
 ```
 
-> 📖 **Deep-Dive Architecture & Security Audit**: See **[docs/ARCHITECTURE_REVIEW.md](./docs/ARCHITECTURE_REVIEW.md)** for the full component review, repository genealogy (`main` vs. `aether-sre-platform`), and security/hygiene audit matrix.
+> Deep-dive engineering review and operational notes: [docs/ARCHITECTURE_REVIEW.md](./docs/ARCHITECTURE_REVIEW.md) and [docs/LEARNINGS.md](./docs/LEARNINGS.md).
 
 ---
 
-## 📋 Complete Directory of SDS Architecture Nodes
+## Architecture Nodes Reference
 
-| Node ID | Layer | Title | Google Cloud Product | Security Attestations | Open-Source Alternatives |
-| :--- | :---: | :--- | :--- | :--- | :--- |
-| **`n_ba`** | L1 | Smart SDLC Business Analyst | Vertex AI | `Vertex AI`, `Structured Intake` | Local LLMs (Llama 3, Mistral) via Ollama |
-| **`n_ide`** | L1 | Cloud Workstations | Cloud Workstations, Cloud Code | `VPC Perimeter`, `Real-time Scan` | VS Code, Eclipse Che, Coder |
-| **`n_dev`** | L2 | Software Developer Persona | Gemini for Google Cloud | `Gemini Powered` | Continue.dev, Tabnine |
-| **`n_pr`** | L2 | AI PR/MR Evaluator | Vertex AI, Cloud Source Repositories | `AI Review`, `Security Gate` | Semgrep (Rules), Brakeman |
-| **`n_qa`** | L2 | Test/QA Analyst Persona | Vertex AI | `Auto QA` | Playwright, Cypress, Selenium |
-| **`n_oss`** | L3 | Assured OSS | Assured Open Source Software | `Verified Packages`, `SBOM` | OpenSSF Scorecard, Dependency-Track |
-| **`n_build`** | L3 | Cloud Build | Cloud Build | `SLSA Level 3`, `Hermetic` | Tekton Pipelines, GitHub Actions, GitLab CI |
-| **`n_registry`** | L3 | Artifact Registry | Artifact Registry | `Secure Repo` | Harbor, Nexus Repository |
-| **`n_analysis`** | L4 | Artifact Analysis | Artifact Analysis / Container Analysis | `Vuln Scan`, `License Check` | Trivy, Clair, Grype |
-| **`n_binauth`** | L4 | Binary Authorization | Binary Authorization | `Attestations Verified` | Kyverno, OPA Gatekeeper, Sigstore/Cosign |
-| **`n_prod`** | L5 | Production Runtime | GKE / Cloud Run | `GKE`, `Protected` | Kubernetes (Vanilla), K3s, OpenShift |
-| **`n_sds`** | L5 | Software Delivery Shield | Security Command Center | `Dashboard` | DefectDojo, Backstage (Security Plugins) |
+| Node ID | Layer | Title | Google Cloud Product | Open-Source Alternatives |
+| :--- | :---: | :--- | :--- | :--- |
+| **`n_zt`** | L1 | Zero-Trust Access Gate | Chrome Enterprise Premium, IAP, Cloud Armor | Pomerium, Teleport, Cloudflare Zero Trust (non-OSS) |
+| **`n_ide`** | L1 | Cloud Workstations | Cloud Workstations, VPC-SC, Cloud Code (Preview) | VS Code, Eclipse Che, Coder |
+| **`n_ba`** | L1 | Smart SDLC Business Analyst | Gemini platform (Agent Platform) | Local LLMs (Llama 3.3 / 4, Qwen 3, Mistral) via Ollama |
+| **`n_dev`** | L2 | Software Developer Persona | Gemini Enterprise / Antigravity (Code Assist) | Continue.dev, Aider, Cline |
+| **`n_pr`** | L2 | AI PR/MR & Semantic Gate | Gemini platform, Secure Source Manager, Model Armor | Semgrep, Qodo PR-Agent, SonarQube Community |
+| **`n_qa`** | L2 | Test/QA Analyst Persona | Gemini platform | Playwright, Cypress, Selenium |
+| **`n_oss`** | L3 | Assured OSS | Assured Open Source Software | OpenSSF Scorecard, Dependency-Track, OpenSSF GUAC |
+| **`n_build`** | L3 | Cloud Build (SLSA L3) | Cloud Build Private Pools | Tekton Chains/Pipelines, GitHub Actions, GitLab CI |
+| **`n_registry`** | L3 | Artifact Registry | Artifact Registry | Harbor, Zot, Nexus Repository |
+| **`n_mesh`** | L4 | Workload Identity & PQC Transit | Cloud Service Mesh (SPIFFE), Private Service Connect | SPIRE, Istio Ambient, Envoy |
+| **`n_binauth`** | L4 | Binary Authorization | Binary Authorization (Platform Policies + CV) | Kyverno, OPA Gatekeeper, Sigstore/Cosign |
+| **`n_analysis`** | L4 | Artifact Analysis | Artifact Analysis / Container Analysis | Trivy, Grype + Syft, Clair |
+| **`n_sds`** | L5 | Supply Chain & Zero-Trust Posture | Security Command Center (SCC) | DefectDojo, Backstage (security plugins), OpenSSF GUAC |
+| **`n_prod`** | L5 | Protected Production Runtime | GKE / Cloud Run | Kubernetes, K3s, OpenShift |
 
 ---
 
-## 🚀 Local Development & Cloud Deployment
+## Local Development & Deployment
 
-### 1. Local Development
 ```bash
 # Install dependencies (Node.js 22+)
 npm install
 
-# Run TypeScript type check
+# Run TypeScript check
 npm run lint
 
-# Start Vite development server on http://localhost:3000
+# Start Vite dev server on http://127.0.0.1:3000
 npm run dev
+
+# Production build
+npm run build
 ```
 
-### 2. Production Deployment (Firebase Hosting)
-```bash
-# Configure your Firebase project and hosting target, then run lint + Vite build + deploy
-FIREBASE_PROJECT_ID=your-gcp-project FIREBASE_HOSTING_TARGET=your-hosting-target ./deploy-firebase.sh
-```
+For Firebase Hosting deployment, configure your project and hosting target and run `./deploy-firebase.sh`.
 
 ---
 
-## 🙏 Credits & Open Standards Attributions
+## Standards & Attributions
 
-**AetherDesigner-SDS (`beyond.netdev.be`)** is authored and maintained by **Jerome CG Paquay ([@jpaquay](https://github.com/jpaquay))** and builds upon open software supply-chain standards and cloud-native security frameworks:
-
-- **[Google Cloud Software Delivery Shield](https://cloud.google.com/software-delivery-shield)** — End-to-end software supply chain security architecture across Cloud Workstations, Assured OSS, Cloud Build, Artifact Registry, Artifact Analysis, Binary Authorization, and Security Command Center.
-- **[SLSA — Supply-Chain Levels for Software Artifacts (OpenSSF)](https://slsa.dev/)** — Build provenance and supply-chain integrity framework (SLSA Level 3).
-- **[In-Toto Attestation Framework](https://in-toto.io/)**, **[SPDX](https://spdx.dev/)**, & **[CycloneDX](https://cyclonedx.org/)** — Standardized cryptographic statement, SBOM, and VEX vulnerability exploitability schemas.
-- **Cloud-Native Open-Source Ecosystem** — Highlighting interoperable OSS alternatives including **Sigstore / Cosign**, **Kyverno**, **OPA Gatekeeper**, **Tekton Pipelines**, **Trivy**, **Grype**, **Harbor**, **OpenSSF Scorecard**, **Dependency-Track**, and **Backstage**.
+- **[Chrome Enterprise Premium](https://cloud.google.com/security/products/chrome-enterprise-premium)**, **[Identity-Aware Proxy](https://docs.cloud.google.com/iap/docs/concepts-overview)**, and **[VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview)**
+- **[Google Cloud Software Supply Chain Security](https://docs.cloud.google.com/software-supply-chain-security/docs)**
+- **[SLSA](https://slsa.dev/)**, **[in-toto Attestation](https://in-toto.io/)**, **[SPDX](https://spdx.dev/)**, **[CycloneDX](https://cyclonedx.org/)**, and **[SPIFFE](https://spiffe.io/)**
 
 ---
 
-## 📜 License (`CC BY-NC-SA 4.0`)
+## License (`CC BY-NC-SA 4.0`)
 
-This project, its interactive architecture models, attestation schemas, and documentation are licensed under the **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (`CC BY-NC-SA 4.0`)](./LICENSE.md)**.
+All original code, topology models, payload examples, and documentation in this repository are licensed under the **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (`CC BY-NC-SA 4.0`)](./LICENSE.md)**.
 
-You are free to **Share** (copy and redistribute) and **Adapt** (remix, transform, and build upon) this work for any purpose, even commercially, provided you give appropriate credit to **Jerome CG Paquay (`@jpaquay`)** (**Attribution**) and distribute your contributions under the same license (**ShareAlike**). See [`LICENSE`](./LICENSE.md) for the full legal text.
+You are free to **Share** and **Adapt** this material for **non-commercial purposes** only, provided you credit **Jerome CG Paquay (`@jpaquay`)** and distribute adaptations under the same license. See [`LICENSE.md`](./LICENSE.md) for the full terms.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions are welcome! Please read **[CONTRIBUTING.md](./CONTRIBUTING.md)** for instructions on adding new SDS supply-chain nodes, extending lens filters, working with the `aether-sre-platform` branch, and submitting pull requests under `CC BY-NC-SA 4.0`.
+See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for instructions on extending nodes/edges, running type checks, and submitting changes under `CC BY-NC-SA 4.0`.
 
-<!-- BEGIN_FOOTER -->
 ---
-*Built with ❤️ by the Agentic Platform Team at ⚡[web3.netdev.be](https://web3.netdev.be/)⚡*
-<!-- END_FOOTER -->
+*Jerome CG Paquay (`@jpaquay`) · [/net/dev](https://netdev.be/) · Brussels, Belgium*

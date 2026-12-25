@@ -3,70 +3,80 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Secure Software Delivery Shield — SLSA Level 3 Reference Topology</title>
+    <title>Beyond the Perimeter — Zero-Trust Access &amp; SLSA L3 Delivery Topology | /net/dev</title>
     <meta
       name="description"
-      content="Interactive 4-tier Google Cloud Software Delivery Shield topology showing SLSA Build Level 3 hermetic provenance and Binary Authorization."
+      content="Interactive 5-layer Google Cloud Zero-Trust &amp; Software Delivery Shield topology: Chrome Enterprise Premium, IAP, VPC-SC, Cloud Build SLSA L3 provenance, Binary Authorization, and SPIFFE/PQC runtime posture."
     />
-    <!-- NetDev Unified Analytics & Consent Mode v2 (G-4XW5WFHVZT / G-VMWPB248HQ) -->
-    <script src="/nd-analytics.js" defer></script>
-    <style>
-      @keyframes sdsPulse {
-        0%, 100% { opacity: 0.45; }
-        50% { opacity: 0.9; }
-      }
-      .sds-boot-shell {
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-        background: #f8f9fa;
-        color: #202124;
-        font-family: system-ui, -apple-system, sans-serif;
-      }
-      .sds-boot-bar {
-        height: 64px;
-        background: #fff;
-        border-bottom: 1px solid #dadce0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 24px;
-      }
-      .sds-boot-main {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        background-image: radial-gradient(#dadce0 1px, transparent 0);
-        background-size: 16px 16px;
-      }
-      .sds-boot-pill {
-        width: 240px;
-        height: 14px;
-        border-radius: 999px;
-        background: #dadce0;
-        animation: sdsPulse 1.4s ease-in-out infinite;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .sds-boot-pill {
-          animation: none;
-          opacity: 0.7;
+    <link rel="canonical" href="https://beyond.netdev.be/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#1967d2" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="/net/dev" />
+    <meta property="og:title" content="Beyond the Perimeter — Zero-Trust Access &amp; SLSA L3 Delivery Topology | /net/dev" />
+    <meta
+      property="og:description"
+      content="Interactive 5-layer Google Cloud Zero-Trust &amp; Software Delivery Shield topology: Chrome Enterprise Premium, IAP, VPC-SC, Cloud Build SLSA L3 provenance, Binary Authorization, and SPIFFE/PQC runtime posture."
+    />
+    <meta property="og:url" content="https://beyond.netdev.be/" />
+    <meta property="og:image" content="https://beyond.netdev.be/og-beyond.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="5-layer Google Cloud Zero-Trust Access and SLSA Level 3 Software Delivery Shield topology" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@jpaquay" />
+    <meta name="twitter:title" content="Beyond the Perimeter — Zero-Trust Access &amp; SLSA L3 Delivery Topology | /net/dev" />
+    <meta
+      name="twitter:description"
+      content="Interactive 5-layer Google Cloud Zero-Trust &amp; Software Delivery Shield topology: Chrome Enterprise Premium, IAP, VPC-SC, Cloud Build SLSA L3 provenance, Binary Authorization, and SPIFFE/PQC runtime posture."
+    />
+    <meta name="twitter:image" content="https://beyond.netdev.be/og-beyond.png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Beyond the Perimeter — Zero-Trust Access & SLSA L3 Delivery Topology",
+        "description": "Interactive 5-layer Google Cloud Zero-Trust & Software Delivery Shield topology: Chrome Enterprise Premium, IAP, VPC-SC, Cloud Build SLSA L3 provenance, Binary Authorization, and SPIFFE/PQC runtime posture.",
+        "url": "https://beyond.netdev.be/",
+        "image": "https://beyond.netdev.be/og-beyond.png",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "author": {
+          "@type": "Person",
+          "name": "Jerome CG Paquay",
+          "alternateName": "@jpaquay",
+          "url": "https://jerome.paquay.org/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "/net/dev",
+          "url": "https://netdev.be/"
         }
       }
-    </style>
+    </script>
+
+    <link rel="stylesheet" href="/boot.css" />
+    <!-- NetDev Unified Analytics & Consent Mode v2 (G-4XW5WFHVZT / G-VMWPB248HQ) -->
+    <script src="/nd-analytics.js" defer></script>
   </head>
   <body>
     <div id="root">
       <div class="sds-boot-shell" role="status" aria-live="polite">
         <div class="sds-boot-bar">
-          <strong>Secure Software Delivery Shield</strong>
-          <span style="font-size:12px;color:#5f6368;">SLSA Build Level 3</span>
+          <strong>Beyond the Perimeter · Zero-Trust &amp; SLSA L3</strong>
+          <span class="sds-boot-tag">Zero-Trust &amp; SLSA Build Level 3</span>
         </div>
         <div class="sds-boot-main">
           <div class="sds-boot-pill"></div>
-          <span style="font-size:13px;color:#5f6368;">Loading Software Delivery Shield topology…</span>
+          <span class="sds-boot-label">Loading 5-layer Zero-Trust &amp; SLSA L3 topology…</span>
         </div>
       </div>
     </div>

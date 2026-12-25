@@ -1,71 +1,45 @@
-# Contributing to AetherDesigner-SDS (`beyond.netdev.be`)
+# Contributing to `beyond.netdev.be`
 
-Thank you for your interest in contributing to **AetherDesigner-SDS** (`https://beyond.netdev.be`), authored and maintained by **Jerome CG Paquay (`@jpaquay`)**!
+Contributions are welcome! This repository is authored and maintained by **Jerome CG Paquay (`@jpaquay`)** at **[https://beyond.netdev.be](https://beyond.netdev.be)**.
 
-**AetherDesigner-SDS** unifies two architectural layers:
-1. **`main` branch (Live at `https://beyond.netdev.be`)**: The **Secure Delivery Shield (SDS)** Interactive Supply-Chain Architecture Graph Designer — visualizing Google Cloud's 5-layer Software Delivery Shield, Smart SDLC AI personas, SLSA Level 3 hermetic build provenance, Artifact Analysis, Binary Authorization, and Security Command Center posture.
-2. **`aether-sre-platform` branch**: The **Aether Designer SRE & A2UI Control Plane** — a multi-plane React 19 + Express + Kubernetes in-cluster telemetry + Genkit/ADK Gemini SRE Chatbot (`src/genkit-sre-agent.ts`) + Flutter Web CanvasKit/Skwasm portal (`a2ui_flutter/`) + Backstage IDP plugins (`backstage/`).
-
----
-
-## 📜 Licensing & ShareAlike Agreement (`CC BY-NC-SA 4.0`)
-
-By submitting a pull request, issue, architecture node, attestation schema, or documentation update to this repository, you agree that your contribution is licensed under the **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`)](./LICENSE.md)** license.
+Two branches exist:
+1. **`main` (live at `https://beyond.netdev.be`)**: Static React 19 + Vite + Tailwind CSS v4 interactive 5-layer Zero-Trust Access & SLSA Level 3 Software Delivery Shield reference topology (`14` nodes, `18` edges, `europe-west1` baseline).
+2. **`aether-sre-platform`**: Archived Stage-1 Aether SRE & A2UI Control Plane (React 19 + Express + Kubernetes + Genkit/ADK agent + Flutter Web + Backstage plugins).
 
 ---
 
-## 🛠️ Local Development Environment Setup
+## Licensing (`CC BY-NC-SA 4.0`)
+
+By submitting a pull request, issue, topology node, payload example, or documentation update, you agree that your contribution is licensed under **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`)](./LICENSE.md)** (non-commercial use only).
+
+---
+
+## Local Development Setup
 
 ### Prerequisites
-- **Node.js 22+** (`nvm use 22`)
-- **npm** or **bun**
-- *(Optional, for `aether-sre-platform` branch only)*: Flutter SDK 3.x (`build-a2ui.sh`) and a Google Gemini API key (`GEMINI_API_KEY`).
+- **Node.js 22+**
+- **npm**
+- *(Optional, for `aether-sre-platform` branch only)*: Flutter SDK 3.x and `GEMINI_API_KEY`.
 
-### Quickstart (`main` — SDS Interactive Graph Designer)
+### Quickstart (`main`)
 ```bash
-# 1. Clone the repository
 git clone https://github.com/jpaquay/AetherDesigner-SDS.git
 cd AetherDesigner-SDS
-
-# 2. Install dependencies
 npm install
-
-# 3. Run TypeScript type check
 npm run lint
-
-# 4. Launch the Vite development server on http://localhost:3000
-npm run dev
-```
-
-### Switching to the Aether SRE & A2UI Control Plane Branch
-```bash
-git checkout aether-sre-platform
-npm install
 npm run dev
 ```
 
 ---
 
-## 🧩 How to Add or Extend a Supply-Chain Architecture Node
+## Extending Nodes & Edges
 
-All supply-chain nodes and directed edges in the SDS graph designer are declaratively defined in **[src/data.ts](./src/data.ts)** and typed in **[src/types.ts](./src/types.ts)**.
+All layers, filter lenses, nodes, and directed edges are defined in **[src/data.ts](./src/data.ts)** and typed in **[src/types.ts](./src/types.ts)**:
 
-To add a new node (for example, Cloud Deploy canary verification or KMS signing):
-1. **Define the `NodeData` entry in `initialNodes` ([src/data.ts](./src/data.ts))**:
-   - Assign a unique `id` (e.g., `n_deploy`), `title`, `layer` (`1` through `5`), and matching `categories` (`All Views`, `Smart SDLC AI Workflows`, `Shift-Left Security`, `SLSA Supply Chain`, `Binary Auth Policy`).
-   - Specify `gcpProduct`, `description`, `statusBadges`, `docsUrl`, and open-source equivalents in `ossAlternatives`.
-   - Include a realistic, formatted JSON attestation or configuration snippet in `payload` (inspected in the slide-over panel via [Inspector.tsx](./src/components/Inspector.tsx)).
-   - Position the card on the `1600×1600` canvas using `x` and `y` coordinates and select any Lucide icon name (`icon`).
-2. **Connect Directed Edges in `initialEdges` ([src/data.ts](./src/data.ts))**:
-   - Add `{ id, source, target, type: 'success' | 'warning' | 'neutral' | 'error', animated: true, label?: string }`.
-   - Upward feedback loops (`dy < 0`, such as PR rejections or vulnerability findings returning to the IDE) are automatically routed along right-hand cubic Bézier curves by [EdgeRenderer.tsx](./src/components/EdgeRenderer.tsx).
-
----
-
-## 🛡️ Security & Pre-Commit Checklist
-
-Before opening a Pull Request, please verify:
-- [ ] `npm run lint` (`tsc --noEmit`) completes with **zero errors**
-- [ ] `npm run build` cleanly produces the production bundle in `dist/`
-- [ ] **Zero Hardcoded Secrets**: Never commit real API keys, tokens, or service account JSON files anywhere in the repository.
-- [ ] Proper attribution to **Jerome CG Paquay (`@jpaquay`)** and `CC BY-NC-SA 4.0` licensing headers are preserved.
+1. **Add or update `NodeData` in `initialNodes` ([src/data.ts](./src/data.ts))**:
+   - Assign `id`, `title`, `layer` (`1`–`5`), `categories`, `gcpProduct`, concise `description` (`<= 115` characters so cards fit cleanly without truncation), `statusBadges`, `payloadLabel`, `payload`, `docsUrl` (verify HTTP `200` on `docs.cloud.google.com`), `ossAlternatives`, `x`/`y` coordinates, and an allowed Lucide `icon` key.
+   - Anchor example regions to `europe-west1` and distinguish illustrative event schemas via `payloadLabel`.
+2. **Add or update `EdgeData` in `initialEdges` ([src/data.ts](./src/data.ts))**:
+   - Specify `{ id, source, target, type: 'success' | 'warning' | 'neutral' | 'error', animated: true, label?, routeHint? }`.
+   - Upward shift-left loops use `routeHint: 'local-right'` or `'gutter-right'` so [EdgeRenderer.tsx](./src/components/EdgeRenderer.tsx) keeps curves clear of intermediate cards and places labels at exact cubic Bézier midpoints `B(0.5)`.
+3. **Verify `npm run lint` and `npm run build`** before opening a pull request, and keep zero secrets or hardcoded project IDs in the repository.

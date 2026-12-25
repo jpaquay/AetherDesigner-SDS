@@ -1,9 +1,9 @@
 {
   "name": "aetherdesigner-sds",
-  "description": "AetherDesigner-SDS (beyond.netdev.be) — Interactive Google Cloud Software Delivery Shield (SDS) & SLSA Level 3 Supply-Chain Architecture Graph Designer + Aether Genkit/ADK SRE Control Plane.",
+  "description": "Beyond the Perimeter (beyond.netdev.be) — Interactive 5-layer Google Cloud Zero-Trust Access & SLSA Level 3 Software Delivery Shield reference topology (main) + Aether Genkit/ADK SRE Control Plane (aether-sre-platform).",
   "private": true,
   "version": "2.0.0",
-  "license": "CC-BY-SA-4.0",
+  "license": "CC-BY-NC-SA-4.0",
   "homepage": "https://beyond.netdev.be",
   "repository": {
     "type": "git",

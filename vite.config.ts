@@ -24,7 +24,6 @@ export default defineConfig(() => {
           manualChunks(id) {
             if (!id.includes('node_modules')) return;
             if (id.includes('lucide-react')) return 'vendor-icons';
-            if (id.includes('jspdf') || id.includes('html2canvas')) return 'vendor-export';
             return 'vendor-ui';
           },
         },

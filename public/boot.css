@@ -1,0 +1,63 @@
+@keyframes sdsPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.sds-boot-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f8f9fa;
+  color: #202124;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.sds-boot-bar {
+  height: 64px;
+  background: #ffffff;
+  border-bottom: 1px solid #dadce0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.sds-boot-tag {
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.sds-boot-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-image: radial-gradient(#dadce0 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.sds-boot-pill {
+  width: 240px;
+  height: 14px;
+  border-radius: 999px;
+  background: #dadce0;
+  animation: sdsPulse 1.4s ease-in-out infinite;
+}
+
+.sds-boot-label {
+  font-size: 13px;
+  color: #5f6368;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sds-boot-pill {
+    animation: none;
+    opacity: 0.7;
+  }
+}

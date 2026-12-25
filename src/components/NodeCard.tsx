@@ -1,34 +1,95 @@
 import React from 'react';
-import { NodeData } from '../types';
+import { LayerId, NodeData } from '../types';
 import {
   Box,
   CheckSquare,
   FileText,
   GitPullRequest,
+  KeyRound,
   Laptop,
   LayoutDashboard,
   PackageCheck,
   Search,
   Server,
+  Shield,
   ShieldCheck,
   User,
   Wrench,
 } from 'lucide-react';
 import { twMerge } from 'tailwind-merge';
 
-const NODE_ICON_MAP: Record<string, React.ComponentType<{ size?: number }>> = {
+export const CARD_WIDTH = 300;
+export const CARD_HEIGHT = 188;
+export const HALF_W = CARD_WIDTH / 2;
+export const HALF_H = CARD_HEIGHT / 2;
+
+export const NODE_ICON_MAP: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
   Box,
   CheckSquare,
   FileText,
   GitPullRequest,
+  KeyRound,
   Laptop,
   LayoutDashboard,
   PackageCheck,
   Search,
   Server,
+  Shield,
   ShieldCheck,
   User,
   Wrench,
+};
+
+export interface LayerTheme {
+  card: string;
+  title: string;
+  product: string;
+  desc: string;
+  icon: string;
+  badge: string;
+}
+
+export const LAYER_CARD_THEMES: Record<LayerId, LayerTheme> = {
+  1: {
+    card: 'bg-white border-2 border-[#1967D2]',
+    title: 'text-[#202124]',
+    product: 'text-[#1967D2]',
+    desc: 'text-[#3C4043]',
+    icon: 'bg-[#E8F0FE] text-[#1967D2]',
+    badge: 'bg-[#E8F0FE] text-[#1967D2] border-[#1967D2]/30',
+  },
+  2: {
+    card: 'bg-[#202124] border border-[#3C4043]',
+    title: 'text-white',
+    product: 'text-[#8AB4F8]',
+    desc: 'text-[#E8EAED]',
+    icon: 'bg-[#3C4043] text-[#8AB4F8]',
+    badge: 'bg-[#34A853]/20 text-[#81C995] border-[#34A853]/45',
+  },
+  3: {
+    card: 'bg-[#FFF9E5] border border-[#D97706]',
+    title: 'text-[#202124]',
+    product: 'text-[#92400E]',
+    desc: 'text-[#3C4043]',
+    icon: 'bg-[#FEF3C7] text-[#92400E]',
+    badge: 'bg-[#FEF3C7] text-[#92400E] border-[#D97706]/35',
+  },
+  4: {
+    card: 'bg-[#E6F4EA] border-2 border-[#137333]',
+    title: 'text-[#202124]',
+    product: 'text-[#137333]',
+    desc: 'text-[#202124]',
+    icon: 'bg-[#CEEAD6] text-[#137333]',
+    badge: 'bg-[#CEEAD6] text-[#137333] border-[#137333]/35',
+  },
+  5: {
+    card: 'bg-[#F1F5F9] border-2 border-[#334155]',
+    title: 'text-[#0F172A]',
+    product: 'text-[#1E293B]',
+    desc: 'text-[#334155]',
+    icon: 'bg-[#E2E8F0] text-[#1E293B]',
+    badge: 'bg-[#E2E8F0] text-[#1E293B] border-[#334155]/30',
+  },
 };
 
 interface NodeCardProps {
@@ -43,41 +104,15 @@ export function NodeCard({ node, isActive, isFaded, onClick }: NodeCardProps) {
     ? NODE_ICON_MAP[node.icon]
     : Box;
 
-  let bgClass = "bg-white";
-  let borderClass = "border-[#DADCE0]";
-  let textClass = "text-[#202124]";
-  let productTextClass = "text-[#5F6368]";
-  let descriptionClass = "text-[#202124]/70";
-  let iconBgClass = "bg-[#F1F3F4] text-[#5F6368]";
-  
-  if (node.layer === 1) {
-    borderClass = "border-2 border-[#4285F4]";
-    productTextClass = "text-[#4285F4]";
-    iconBgClass = "bg-[#4285F4]/10 text-[#4285F4]";
-  } else if (node.layer === 2) {
-    bgClass = "bg-[#202124]";
-    borderClass = "border-[#3C4043]";
-    textClass = "text-white";
-    descriptionClass = "text-gray-300";
-    productTextClass = "text-[#8AB4F8]";
-    iconBgClass = "bg-[#3C4043] text-[#8AB4F8]";
-  } else if (node.layer === 3) {
-    bgClass = "bg-[#FFF9E5]";
-    borderClass = "border-[#FBBC04]";
-    productTextClass = "text-[#92400E]";
-    iconBgClass = "bg-[#FBBC04]/25 text-[#92400E]";
-  } else if (node.layer === 4) {
-    bgClass = "bg-[#E6F4EA]";
-    borderClass = "border-2 border-[#34A853]";
-    productTextClass = "text-[#137333]";
-    iconBgClass = "bg-[#34A853]/20 text-[#137333]";
-  }
+  const theme = LAYER_CARD_THEMES[node.layer] ?? LAYER_CARD_THEMES[1];
 
   return (
     <div
       role="button"
+      data-node-id={node.id}
       tabIndex={isFaded ? -1 : 0}
       aria-pressed={isActive}
+      aria-hidden={isFaded || undefined}
       aria-label={`${node.title} (${node.gcpProduct})`}
       onClick={(e) => {
         e.stopPropagation();
@@ -91,40 +126,50 @@ export function NodeCard({ node, isActive, isFaded, onClick }: NodeCardProps) {
         }
       }}
       className={twMerge(
-        "absolute w-[280px] rounded-xl border p-4 cursor-pointer transition-all duration-300 shadow-sm",
-        bgClass,
-        borderClass,
-        "hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4]",
-        isActive ? "ring-2 ring-[#4285F4]/50 scale-[1.02]" : "",
-        isFaded ? "opacity-20 pointer-events-none" : "opacity-100"
+        'absolute w-[300px] h-[188px] flex flex-col justify-between rounded-xl p-4 cursor-pointer transition-all duration-200 shadow-sm',
+        theme.card,
+        'hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1967D2] focus-visible:ring-offset-2',
+        isActive ? 'ring-2 ring-[#1967D2] shadow-md scale-[1.02]' : '',
+        isFaded ? 'opacity-20 pointer-events-none' : 'opacity-100'
       )}
       style={{
-        left: node.x - 140, // Center horizontally
-        top: node.y - 60, // Center vertically roughly
+        left: node.x - HALF_W,
+        top: node.y - HALF_H,
       }}
     >
-      <div className="flex items-start gap-3">
-        <div className={twMerge(
-          "p-2 rounded-lg shrink-0",
-          isActive ? "bg-[#4285F4] text-white" : iconBgClass
-        )}>
-          <Icon size={20} />
+      <div>
+        <div className="flex items-start gap-3">
+          <div
+            className={twMerge(
+              'p-2 rounded-lg shrink-0',
+              isActive ? 'bg-[#1967D2] text-white' : theme.icon
+            )}
+          >
+            <Icon size={20} aria-hidden={true} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h3 className={twMerge('font-semibold text-sm leading-tight mb-0.5', theme.title)}>
+              {node.title}
+            </h3>
+            <p className={twMerge('text-[11px] font-bold tracking-wide uppercase leading-snug', theme.product)}>
+              {node.gcpProduct}
+            </p>
+          </div>
         </div>
-        <div className="flex-1 min-w-0">
-          <h3 className={twMerge("font-medium text-sm leading-tight mb-1", textClass)}>{node.title}</h3>
-          <p className={twMerge("text-xs font-bold tracking-wide uppercase mb-2", productTextClass)}>{node.gcpProduct}</p>
-        </div>
-      </div>
-      
-      <p className={twMerge("text-[13px] mt-2 line-clamp-2 leading-relaxed", descriptionClass)}>
-        {node.description}
-      </p>
 
-      <div className="flex flex-wrap gap-1.5 mt-3">
-        {node.statusBadges.map(badge => (
-          <span 
-            key={badge} 
-            className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#34A853]/15 text-[#137333] border border-[#34A853]/35"
+        <p className={twMerge('text-[12.5px] mt-2 leading-snug', theme.desc)}>
+          {node.description}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5 pt-2">
+        {node.statusBadges.map((badge) => (
+          <span
+            key={badge}
+            className={twMerge(
+              'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold border',
+              theme.badge
+            )}
           >
             {badge}
           </span>
