@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "wf-invalid-version-skew",
+  "title": "Version Skew Fixture",
+  "nodes": [
+    {
+      "id": "node-1",
+      "type": "service",
+      "label": "Gateway",
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "metadata": {
+    "sourceApp": "aetherflow",
+    "createdAt": "2026-12-30T12:00:00Z"
+  }
+}
