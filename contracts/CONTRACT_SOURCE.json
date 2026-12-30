@@ -1,0 +1,10 @@
+{
+  "upstreamRepo": "jpaquay/AetherFlow",
+  "upstreamBranch": "feat/bt2-workflow-contract-v1",
+  "upstreamCommit": "62e99e4136ae515a5efcd0fc88c62c78b6375c83",
+  "upstreamPrUrl": "https://github.com/jpaquay/AetherFlow/pull/1",
+  "schemaPath": "contracts/workflow-graph.v1.0.0.schema.json",
+  "schemaVersion": "1.0.0",
+  "schemaId": "https://flow.netdev.be/schemas/workflow-graph/v1.0.0.schema.json",
+  "schemaSha256": "e05a2aba4009fb66803d389be2a443e7b676bc82d7f17166b3793e9a7fb445b9"
+}

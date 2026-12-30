@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wf-cloud-ingest-001",
+  "title": "Cloud Event Ingestion Pipeline",
+  "description": "Canonical reference graph demonstrating Aether Workflow Graph Contract v1.0.0.",
+  "nodes": [
+    {
+      "id": "node-ingress",
+      "type": "service",
+      "label": "API Gateway",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "layer": 1,
+      "categories": [
+        "ingress",
+        "edge"
+      ],
+      "description": "Terminates TLS and validates incoming webhook payloads.",
+      "icon": "api-gateway",
+      "statusBadges": [
+        "healthy",
+        "eu-west1"
+      ],
+      "docsUrl": "https://flow.netdev.be/docs/nodes/api-gateway",
+      "data": {
+        "region": "europe-west1",
+        "protocol": "https"
+      }
+    },
+    {
+      "id": "node-worker",
+      "type": "processor",
+      "label": "Graph Normalizer",
+      "position": {
+        "x": 240,
+        "y": 120
+      },
+      "layer": 2,
+      "categories": [
+        "compute",
+        "pipeline"
+      ],
+      "description": "Normalizes payloads into canonical workflow graphs.",
+      "icon": "cloud-run",
+      "statusBadges": [
+        "active"
+      ],
+      "docsUrl": "https://flow.netdev.be/docs/nodes/graph-normalizer",
+      "data": {
+        "concurrency": 8,
+        "runtime": "node22"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-ingress-to-worker",
+      "source": "node-ingress",
+      "target": "node-worker",
+      "label": "Verified event stream",
+      "kind": "success",
+      "style": "SOLID",
+      "animated": true,
+      "showArrow": true,
+      "routeHint": "orthogonal",
+      "data": {
+        "transport": "pubsub"
+      }
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "metadata": {
+    "sourceApp": "aetherflow",
+    "createdAt": "2026-12-30T12:00:00Z",
+    "updatedAt": "2026-12-30T12:05:00Z",
+    "author": "AetherFlow Contract Bot",
+    "tags": [
+      "canonical",
+      "v1"
+    ],
+    "upstreamCommit": "d9e257765105bea332f9c587bbe2a56110657384"
+  }
+}

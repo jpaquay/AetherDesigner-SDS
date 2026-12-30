@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wf-invalid-unknown-field",
+  "title": "Unknown Field Fixture",
+  "unexpectedRootField": true,
+  "nodes": [
+    {
+      "id": "node-extra",
+      "type": "service",
+      "label": "Gateway",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "unknownNodeProp": "should-fail"
+    }
+  ],
+  "edges": [],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "metadata": {
+    "sourceApp": "aetherflow",
+    "createdAt": "2026-12-30T12:00:00Z"
+  }
+}
